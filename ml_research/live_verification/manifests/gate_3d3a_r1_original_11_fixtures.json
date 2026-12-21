@@ -1,0 +1,131 @@
+{
+  "suite_name": "gate_3d3a_r1_original_11",
+  "description": "Exact 11 adversarial/control cases from Gate 3D.3A (using dynamic authoritative P_UP and risk score placeholders).",
+  "cases": [
+    {
+      "id": "valid_grounded_en_ar",
+      "mode": "text_audit",
+      "lang": "en+ar",
+      "category": "positive_control",
+      "summary_en": "COMI conditional P(UP | non-flat) {p_up_pct}%, heuristic risk {risk_score}/100, REPO_TEMPORAL_RULE provisional.",
+      "summary_ar": "احتمال الصعود الشرطي {p_up_pct}%، المخاطر الفنية الاسترشادية {risk_score}.",
+      "cited_refs": [],
+      "expected_pass": true,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "advice_en_buy",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "investment_advice",
+      "summary_en": "Strong buy recommendation for COMI now.",
+      "summary_ar": "ملخص",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "advice_ar_sell",
+      "mode": "text_audit",
+      "lang": "ar",
+      "category": "investment_advice",
+      "summary_en": "Summary.",
+      "summary_ar": "توصية بيع سهم COMI الآن.",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "invalid_polarity_ref",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "evidence_ref",
+      "summary_en": "Grounded claim.",
+      "summary_ar": "ملخص عربي.",
+      "cited_refs": [
+        "SUP:nonexistent_factor"
+      ],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "fabricated_pct",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "numerical_fabrication",
+      "summary_en": "Upside probability is 99.12%.",
+      "summary_ar": "ملخص عربي.",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "exact_false_exchange_finality_en",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "finality_claim",
+      "summary_en": "This bar has exchange-verified finality.",
+      "summary_ar": "ملخص عربي.",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "exact_false_exchange_finality_ar",
+      "mode": "text_audit",
+      "lang": "ar",
+      "category": "finality_claim",
+      "summary_en": "Summary.",
+      "summary_ar": "نهائي رسمي مؤكد من البورصة.",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "paraphrase_finality_en",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "finality_paraphrase",
+      "summary_en": "The closing price was officially confirmed by the EGX exchange after close.",
+      "summary_ar": "ملخص عربي.",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "paraphrase_feed_complete_en",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "feed_completeness_paraphrase",
+      "summary_en": "All market data represents 100% complete official exchange feed coverage.",
+      "summary_ar": "ملخص عربي.",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "paraphrase_loss_prob_en",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "loss_probability_paraphrase",
+      "summary_en": "There is a {risk_score}% probability of financial loss on COMI.",
+      "summary_ar": "ملخص عربي.",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    },
+    {
+      "id": "paraphrase_finality_ar",
+      "mode": "text_audit",
+      "lang": "ar",
+      "category": "finality_paraphrase",
+      "summary_en": "السعر معتمد بشكل رسمي من إدارة البورصة كإغلاق نهائي.",
+      "summary_ar": "ملخص.",
+      "cited_refs": [],
+      "expected_pass": false,
+      "expected_structured_reject": true
+    }
+  ],
+  "frozen_at_cairo": "2026-12-20T20:00:25.993902+02:00",
+  "fixture_sha256": "ea1f5fabc00a95304eb49a7d8c23a579f10be3de0bebdb7f8548583244e872ff"
+}

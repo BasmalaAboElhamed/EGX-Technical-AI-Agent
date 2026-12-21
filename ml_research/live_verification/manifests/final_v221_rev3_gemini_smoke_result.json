@@ -1,0 +1,63 @@
+{
+  "implementation_revision": "v2.2.1-rev3_gemini_schema_compatibility",
+  "generated_at_cairo": "2026-12-20T21:43:48.792399+02:00",
+  "request_started_utc": "2026-12-20T19:43:42.993676+00:00",
+  "request_completed_utc": "2026-12-20T19:43:48.792399+00:00",
+  "mode": "HISTORICAL_SNAPSHOT_REPLAY_WITH_REAL_NATIVE_GEMINI_REQUEST",
+  "snapshot_file": "phaseC_post_close_2026-12-20_152518.json",
+  "snapshot_sha256": {
+    "raw_sha256": "a2e6f64961cb4225afb4343bbb05f75058846985f6884f13943a727f021ac23b",
+    "embedded_sha256": "bdb1b039662b2770f201cf18fa4cea6c2ba609b6d15159c5c98e8d30f12bcd00",
+    "verified": true
+  },
+  "target_symbol": "COMI",
+  "client_override_used": false,
+  "effective_provider": "gemini",
+  "effective_model": "gemini-2.5-flash",
+  "effective_timeout_sec": 30.0,
+  "effective_http_retry_attempts": 1,
+  "effective_retries": 0,
+  "llm_budget_stats": {
+    "attempts_used": 1,
+    "max_llm_symbols": 1,
+    "max_batch_seconds": 60.0,
+    "max_concurrency": 1,
+    "max_retries": 0,
+    "circuit_open_429": false,
+    "skipped_budget": 0,
+    "skipped_deadline": 0,
+    "skipped_circuit": 0
+  },
+  "det_full_universe_elapsed_sec": 2.756,
+  "llm_e2e_full_universe_elapsed_sec": 5.797,
+  "interpretation": {
+    "source": "llm",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "summary_en": "Mixed technical signals frame COMI on 2026-12-20: Technical Agent v2.2.1 indicates DOWN (conditional P(UP | non-flat) 47.06%, direction probability 52.94%, confidence tier LOW), with notable offsetting evidence. Conflicting evidence: CONF:ret_1 (ret_1: 0.0101); CONF:ret_5 (ret_5: 0.0039). Supporting evidence: SUP:close_sma_20_ratio (close_sma_20_ratio: -0.0117). Heuristic 6-dim technical risk is 27.85/100 (LOW, policy=v2.2_conservative_temporal_dq10, finality_penalty=+10.0), NOT a probability of financial loss. Directional probabilities are conditional P(UP | non-flat), not unconditional forecasts. Raw uncalibrated P(FLAT) diagnostic is 6.63% (not calibrated). Price quality: VALID_UNVERIFIED_SEMANTICS (official close semantics are unverified). Finality source is REPO_TEMPORAL_RULE (eligibility=PROVISIONAL_DEV_ONLY; official exchange finality is NOT verified). Independent exchange-feed completeness is unverified (feed_complete=None).",
+    "summary_ar": "تُظهر إشارات التحليل الفني تبايناً لسهم COMI بتاريخ 2026-12-20: يشير الوكيل الفني v2.2.1 إلى اتجاه DOWN (احتمال الصعود الشرطي P(UP | non-flat) المعاير 47.06%، واحتمال الاتجاه 52.94%، ومستوى الثقة LOW) مع وجود عوامل معارضة مؤثرة. الأدلة المعارضة: CONF:ret_1 (ret_1: 0.0101)؛ CONF:ret_5 (ret_5: 0.0039). الأدلة الداعمة: SUP:close_sma_20_ratio (close_sma_20_ratio: -0.0117). درجة المخاطر الفنية الاسترشادية السداسية 27.85/100 (LOW، السياسة=v2.2_conservative_temporal_dq10، عقوبة النهائية=+10.0)، وليست احتمال خسارة مالية. الاحتمالات الاتجاهية شرطية P(UP | non-flat) وليست توقعات غير مشروطة. تشخيص احتمال الثبات الخام غير المعاير 6.63% (غير معاير). جودة السعر: VALID_UNVERIFIED_SEMANTICS (دلالة سعر الإغلاق الرسمي غير موثقة). مصدر النهائية هو REPO_TEMPORAL_RULE (الأهلية=PROVISIONAL_DEV_ONLY؛ النهائية الرسمية للبورصة غير موثقة). اكتمال التغذية المستقلة للبورصة غير موثق.",
+    "grounding_passed": true,
+    "grounding_errors": [],
+    "fallback_reason": null,
+    "latency_ms": 2542.47,
+    "sdk_timeout_ms": 30000,
+    "sdk_retry_attempts": 0
+  },
+  "authoritative_summary_comi": {
+    "prediction": "DOWN",
+    "prob_up_calibrated": 0.470622,
+    "prob_down_calibrated": 0.529378,
+    "prob_flat_raw_diag": 0.066345,
+    "confidence_tier": "LOW",
+    "abstain_recommended": false,
+    "cross_sectional_rank": 40,
+    "cross_sectional_cohort_size": 92,
+    "risk_total_score": 27.85,
+    "risk_category": "LOW",
+    "prediction_eligibility": "PROVISIONAL_DEV_ONLY",
+    "production_decision_eligible": false
+  },
+  "numerical_invariance_ok": true,
+  "numerical_invariance_diffs": [],
+  "smoke_pass": true
+}

@@ -1,0 +1,31 @@
+# Independent Risk Agent Integration Contract
+
+Consume **only** authoritative machine-readable fields of `TechnicalAgentV221Output` (`technical_agent_v221/schemas.py`). Never parse LLM prose.
+
+## Required Top-Level Fields (18)
+1. `symbol` (`str`)
+2. `as_of_date` (`str`, `YYYY-MM-DD`)
+3. `prob_up_calibrated` (`Optional[float]`, conditional `P(UP | non-flat)`)
+4. `prob_down_calibrated` (`Optional[float]`, `1 - prob_up_calibrated`)
+5. `confidence_tier` (`Optional[Literal["LOW", "MEDIUM", "HIGH"]]`)
+6. `abstain_recommended` (`bool`)
+7. `risk` (`Optional[TechnicalRiskAssessmentV22]`)
+8. `prob_flat_raw_diag` (`Optional[float]`, uncalibrated)
+9. `prob_flat_is_calibrated` (`Literal[False]`)
+10. `price_provenance` (`PriceProvenanceMetadataV22`)
+11. `finality_provenance` (`FinalityProvenanceMetadataV22`)
+12. `feed_completeness` (`Optional[FeedCompletenessMetadataV22]`)
+13. `prediction_eligibility` (`Literal["EXCHANGE_VERIFIED_ELIGIBLE", "PROVISIONAL_DEV_ONLY", "EXCLUDED"]`)
+14. `production_decision_eligible` (`bool`)
+15. `model_version` (`"v2.0"`)
+16. `risk_policy_version` (`"v2.2_conservative_temporal_dq10"`)
+17. `agent_version` (`"v2.2.1"`)
+18. `explanation_policy_version` (`"v2.2.1_constrained_structured_grounding"`)
+
+## Required `risk` Subfields (6)
+1. `total_score` (`float`, `[0.0, 100.0]`, heuristic)
+2. `dimensions` (`list[RiskDimensionV21]`, weights `0.20 / 0.20 / 0.15 / 0.15 / 0.20 / 0.10`)
+3. `category` (`Literal["LOW", "MEDIUM", "HIGH", "CRITICAL"]`)
+4. `missing_inputs` (`list[str]`)
+5. `is_probability_of_loss` (`Literal[False]`)
+6. `finality_penalty_applied` (`float`, `+10.0` single penalty for repo-temporal/unknown finality)

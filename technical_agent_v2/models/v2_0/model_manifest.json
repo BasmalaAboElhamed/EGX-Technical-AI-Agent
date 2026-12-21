@@ -1,0 +1,66 @@
+{
+  "version": "v2.0",
+  "created_at_utc": "2026-12-20T01:50:14+00:00",
+  "selected_winner_pre_quarantine": "E1b_optuna_t3_equal",
+  "active_serving_members": [
+    "lightgbm",
+    "lightgbm_t3"
+  ],
+  "member_weights": {
+    "lightgbm": 0.5,
+    "lightgbm_t3": 0.5
+  },
+  "dataset_variant": "B",
+  "feature_bundle": "B_prod_universe_hlc",
+  "n_features": 71,
+  "sklearn_version": "1.7.2",
+  "train_range_purged": "< 2024-07-01",
+  "inner_val_range": "2024-07-01 .. 2024-12-31",
+  "cal_val_range": "2025-01-01 .. 2025-06-30",
+  "quarantined_test_metrics_single_pass": {
+    "n": 30583.0,
+    "pos_rate": 0.475,
+    "majority_acc": 0.525,
+    "accuracy": 0.53847,
+    "balanced_accuracy": 0.52839,
+    "precision": 0.52268,
+    "recall": 0.32684,
+    "f1": 0.40219,
+    "roc_auc": 0.54078,
+    "pr_auc": 0.50812,
+    "log_loss": 0.68952,
+    "brier": 0.24819,
+    "ece_10": 0.00863,
+    "rank_ic": 0.04202,
+    "rank_ic_t": 6.21563,
+    "rank_ic_days": 345.0
+  },
+  "retrained_v1_quarantined_metrics": {
+    "n": 30686.0,
+    "pos_rate": 0.47624,
+    "majority_acc": 0.52376,
+    "accuracy": 0.52464,
+    "balanced_accuracy": 0.50716,
+    "precision": 0.50334,
+    "recall": 0.13925,
+    "f1": 0.21815,
+    "roc_auc": 0.52402,
+    "pr_auc": 0.4971,
+    "log_loss": 0.69144,
+    "brier": 0.24915,
+    "ece_10": 0.00919,
+    "rank_ic": 0.02755,
+    "rank_ic_t": 3.70515,
+    "rank_ic_days": 347.0
+  },
+  "files_sha256": {
+    "calibrator_v2.json": "c50e3b043ab7cb907e2a60498ff3ee2cbd218ab25a7e1d04c615d54382289855",
+    "catboost_v2.cbm": "2ecb848255078cc3dcdb12591932ea9153bc13830c2f1ac0a2af968e6923bdcc",
+    "lightgbm_t3_v2.txt": "4ab9b5112c674f026024d96e647c43e98e8a4c9b32353e8ab2c285fe29048127",
+    "lightgbm_v2.txt": "b315d44c3f59d6f916166f76890fe4ff4c11b289de3c6e7400d5a74bce2a896e",
+    "logreg_v2.joblib": "6768a4662548a93d310c5c903005845f51d1233e301642f7c51b53d58e9d9d02",
+    "preprocess_meta.json": "1f14b225c40ac4d25e20e232bb0fdcf6aa64a8b5aad506f0481138469e249fcc",
+    "scaler_v2.joblib": "a11a16c291967324ba141f24c63d0a8732699c9389cf7e34abcfcd0528895a63",
+    "xgboost_v2.json": "fbc36421e0ebf924e56262fd1210293d4470c6aa5fc0394fbf6062eb00ece59c"
+  }
+}

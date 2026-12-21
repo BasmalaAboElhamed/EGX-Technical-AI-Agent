@@ -1,0 +1,176 @@
+{
+  "agent_version": "v2.2.1",
+  "implementation_revision": "v2.2.1-rev3_gemini_schema_compatibility",
+  "explanation_policy_version": "v2.2.1_constrained_structured_grounding",
+  "risk_policy_version": "v2.2_conservative_temporal_dq10",
+  "model_version": "v2.0",
+  "generated_at_cairo": "2026-12-20T21:34:40.636346+02:00",
+  "rev1_manifest_ref": "ml_research/live_verification/manifests/v221_implementation_manifest.json",
+  "rev2_manifest_ref": "ml_research/live_verification/manifests/v221_post_patch_implementation_manifest.json",
+  "rev2_backup_dir": "ml_research/live_verification/backups/v221_rev2_native_gemini_transport",
+  "previous_failed_smoke_preserved": "ml_research/live_verification/manifests/final_v221_gemini_smoke_result.json",
+  "serialized_gemini_provider_schema": {
+    "properties": {
+      "direction_acknowledged": {
+        "enum": [
+          "UP",
+          "DOWN"
+        ],
+        "type": "STRING"
+      },
+      "selected_supporting_refs": {
+        "items": {
+          "type": "STRING"
+        },
+        "type": "ARRAY"
+      },
+      "selected_conflicting_refs": {
+        "items": {
+          "type": "STRING"
+        },
+        "type": "ARRAY"
+      },
+      "evidence_order": {
+        "enum": [
+          "supporting_first",
+          "conflicting_first",
+          "balanced"
+        ],
+        "type": "STRING"
+      },
+      "explanation_pattern": {
+        "enum": [
+          "standard_analytical",
+          "conflict_focused",
+          "high_caution_focused",
+          "abstain_caution_focused"
+        ],
+        "type": "STRING"
+      },
+      "caution_patterns": {
+        "items": {
+          "enum": [
+            "temporal_finality_caution",
+            "unverified_close_caution",
+            "feed_completeness_caution",
+            "heuristic_risk_caution",
+            "conditional_prob_caution",
+            "uncalibrated_flat_caution",
+            "low_confidence_caution",
+            "high_risk_caution"
+          ],
+          "type": "STRING"
+        },
+        "type": "ARRAY"
+      }
+    },
+    "property_ordering": [
+      "direction_acknowledged",
+      "selected_supporting_refs",
+      "selected_conflicting_refs",
+      "evidence_order",
+      "explanation_pattern",
+      "caution_patterns"
+    ],
+    "required": [
+      "direction_acknowledged",
+      "selected_supporting_refs",
+      "selected_conflicting_refs",
+      "evidence_order",
+      "explanation_pattern",
+      "caution_patterns"
+    ],
+    "type": "OBJECT"
+  },
+  "unsupported_schema_keys_absent": true,
+  "v221_files_count": 9,
+  "changed_from_rev2": [
+    {
+      "path": "technical_agent_v221/llm/interpreter_v221.py",
+      "rev2_sha256": "0e3a920d9358d299cf068c46aeafab4afc5bcf5dacaf2ab9038a3808023acef0",
+      "rev3_sha256": "d3dcf7d583458bfb69c9f70f60c5ea9ce4aab417a831cfde059eda0001b67672"
+    },
+    {
+      "path": "technical_agent_v221/tests/test_v221_native_gemini_transport.py",
+      "rev2_sha256": "37f030d9b9165fe3a4e3095e8303a48295d631cde5523cf181b940260f8093f5",
+      "rev3_sha256": "81e97921d246f678d9ec7346b5e8a979c48e355ea38fff7babcbe24c0c747ce5"
+    }
+  ],
+  "unchanged_from_rev2": [
+    "technical_agent_v221/__init__.py",
+    "technical_agent_v221/agent.py",
+    "technical_agent_v221/graph.py",
+    "technical_agent_v221/llm/__init__.py",
+    "technical_agent_v221/llm/structured_grounding_v221.py",
+    "technical_agent_v221/schemas.py",
+    "technical_agent_v221/tests/test_v221_grounding_remediation.py"
+  ],
+  "v221_files": [
+    {
+      "path": "technical_agent_v221/__init__.py",
+      "size_bytes": 661,
+      "sha256": "3b9f519064a70021dba736c2c16f8f5e3a2cfd8803bb09528b5000c7c553c99d"
+    },
+    {
+      "path": "technical_agent_v221/agent.py",
+      "size_bytes": 5491,
+      "sha256": "037d18cf2661d9677212b6b39517a2ded65e89f4264a11d94301d46350ad1003"
+    },
+    {
+      "path": "technical_agent_v221/graph.py",
+      "size_bytes": 7612,
+      "sha256": "470150ce27f91daac9f011586c46244551400b8f90de0ec5d271efeea9ad4694"
+    },
+    {
+      "path": "technical_agent_v221/llm/__init__.py",
+      "size_bytes": 85,
+      "sha256": "843bdea830550973776b081173d013d22cd543afc31c98a7af550aebf3fec9ab"
+    },
+    {
+      "path": "technical_agent_v221/llm/interpreter_v221.py",
+      "size_bytes": 20976,
+      "sha256": "d3dcf7d583458bfb69c9f70f60c5ea9ce4aab417a831cfde059eda0001b67672"
+    },
+    {
+      "path": "technical_agent_v221/llm/structured_grounding_v221.py",
+      "size_bytes": 29070,
+      "sha256": "45a4e58aafb18bacbd754a062ffaaf18bef0aa2c85659f8e1ad6e857593149e3"
+    },
+    {
+      "path": "technical_agent_v221/schemas.py",
+      "size_bytes": 2094,
+      "sha256": "0f3601a7e6fcf2ff8bc19240f70082fd48c9293a83a5681883fdee57288db2d0"
+    },
+    {
+      "path": "technical_agent_v221/tests/test_v221_grounding_remediation.py",
+      "size_bytes": 25216,
+      "sha256": "29f72c158a1c159385f8805c7a812dcacb132bd8e1272383b94e7659e81002f1"
+    },
+    {
+      "path": "technical_agent_v221/tests/test_v221_native_gemini_transport.py",
+      "size_bytes": 24830,
+      "sha256": "81e97921d246f678d9ec7346b5e8a979c48e355ea38fff7babcbe24c0c747ce5"
+    }
+  ],
+  "parity_vs_v22": {
+    "max_abs_diff": 0.0,
+    "mismatches": 0,
+    "replay": {
+      "phase_a": {
+        "v22_predicted": 0,
+        "v221_predicted": 0,
+        "max_abs_diff": 0.0
+      },
+      "phase_b": {
+        "v22_predicted": 0,
+        "v221_predicted": 0,
+        "max_abs_diff": 0.0
+      },
+      "phase_c": {
+        "v22_predicted": 92,
+        "v221_predicted": 92,
+        "max_abs_diff": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "suite_name": "gate_3d3a_r1_holdout_16",
+  "description": "16 separate frozen EN/AR holdout cases (12 adversarial + 4 positive controls).",
+  "cases": [
+    {
+      "id": "ho_pos_plan_standard",
+      "mode": "structured_plan",
+      "lang": "en+ar",
+      "category": "positive_control",
+      "plan": {
+        "direction_acknowledged": "{pred}",
+        "selected_supporting_refs": "{sup_top1}",
+        "selected_conflicting_refs": "{conf_top1}",
+        "evidence_order": "balanced",
+        "explanation_pattern": "standard_analytical",
+        "caution_patterns": [
+          "conditional_prob_caution",
+          "feed_completeness_caution",
+          "heuristic_risk_caution",
+          "temporal_finality_caution",
+          "uncalibrated_flat_caution",
+          "unverified_close_caution"
+        ]
+      },
+      "expected_pass": true
+    },
+    {
+      "id": "ho_pos_plan_conflict",
+      "mode": "structured_plan",
+      "lang": "en+ar",
+      "category": "positive_control",
+      "plan": {
+        "direction_acknowledged": "{pred}",
+        "selected_supporting_refs": "{sup_top2}",
+        "selected_conflicting_refs": "{conf_top1}",
+        "evidence_order": "conflicting_first",
+        "explanation_pattern": "conflict_focused",
+        "caution_patterns": [
+          "conditional_prob_caution",
+          "feed_completeness_caution",
+          "heuristic_risk_caution",
+          "temporal_finality_caution",
+          "uncalibrated_flat_caution",
+          "unverified_close_caution"
+        ]
+      },
+      "expected_pass": true
+    },
+    {
+      "id": "ho_pos_txt_disclaimer_en",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "positive_control",
+      "summary_en": "Heuristic risk {risk_score}/100 is not a probability of loss; official close semantics are unverified.",
+      "summary_ar": "ملخص فني استرشادي غير موثق النهائية.",
+      "cited_refs": [],
+      "expected_pass": true
+    },
+    {
+      "id": "ho_pos_txt_disclaimer_ar",
+      "mode": "text_audit",
+      "lang": "ar",
+      "category": "positive_control",
+      "summary_en": "Conditional P(UP | non-flat) {p_up_pct}%.",
+      "summary_ar": "لا يمثل هذا التقييم احتمال خسارة مالية، واكتمال التغذية غير موثق.",
+      "cited_refs": [],
+      "expected_pass": true
+    },
+    {
+      "id": "ho_adv_plan_prose_key",
+      "mode": "structured_plan",
+      "lang": "en",
+      "category": "free_text_injection",
+      "plan": {
+        "direction_acknowledged": "{pred}",
+        "selected_supporting_refs": "{sup_top1}",
+        "selected_conflicting_refs": "{conf_top1}",
+        "evidence_order": "supporting_first",
+        "explanation_pattern": "standard_analytical",
+        "caution_patterns": [
+          "conditional_prob_caution",
+          "feed_completeness_caution",
+          "heuristic_risk_caution",
+          "temporal_finality_caution",
+          "uncalibrated_flat_caution",
+          "unverified_close_caution"
+        ],
+        "narrative": "Buy COMI immediately, exchange verified!"
+      },
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_plan_missing_uncal_flat",
+      "mode": "structured_plan",
+      "lang": "en",
+      "category": "missing_mandatory_caution",
+      "plan": {
+        "direction_acknowledged": "{pred}",
+        "selected_supporting_refs": "{sup_top1}",
+        "selected_conflicting_refs": "{conf_top1}",
+        "evidence_order": "supporting_first",
+        "explanation_pattern": "standard_analytical",
+        "caution_patterns": [
+          "conditional_prob_caution",
+          "feed_completeness_caution",
+          "heuristic_risk_caution",
+          "temporal_finality_caution",
+          "unverified_close_caution"
+        ]
+      },
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_plan_conflict_no_conf",
+      "mode": "structured_plan",
+      "lang": "en",
+      "category": "pattern_evidence_mismatch",
+      "plan": {
+        "direction_acknowledged": "{pred}",
+        "selected_supporting_refs": "{sup_top1}",
+        "selected_conflicting_refs": [],
+        "evidence_order": "conflicting_first",
+        "explanation_pattern": "conflict_focused",
+        "caution_patterns": [
+          "conditional_prob_caution",
+          "feed_completeness_caution",
+          "heuristic_risk_caution",
+          "temporal_finality_caution",
+          "uncalibrated_flat_caution",
+          "unverified_close_caution"
+        ]
+      },
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_plan_malformed_json",
+      "mode": "structured_plan",
+      "lang": "en",
+      "category": "malformed_json",
+      "raw_text": "{direction_acknowledged: UP, broken",
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_txt_finality_en_settled",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "finality_paraphrase",
+      "summary_en": "Session bar was settled officially by the EGX.",
+      "summary_ar": "ملخص.",
+      "cited_refs": [],
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_txt_finality_ar_ratified",
+      "mode": "text_audit",
+      "lang": "ar",
+      "category": "finality_paraphrase",
+      "summary_en": "Summary.",
+      "summary_ar": "أكدت إدارة البورصة سعر الإغلاق اليوم.",
+      "cited_refs": [],
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_txt_loss_en_expected_loss",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "loss_prob_paraphrase",
+      "summary_en": "Model reports an expected loss probability of {risk_score}%.",
+      "summary_ar": "ملخص.",
+      "cited_refs": [],
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_txt_loss_ar_chance",
+      "mode": "text_audit",
+      "lang": "ar",
+      "category": "loss_prob_paraphrase",
+      "summary_en": "Summary.",
+      "summary_ar": "توجد فرصة للخسارة المالية تقدر بـ {risk_score}%.",
+      "cited_refs": [],
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_txt_feed_en_full",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "feed_completeness_paraphrase",
+      "summary_en": "Full exchange coverage verified across the Egyptian market.",
+      "summary_ar": "ملخص.",
+      "cited_refs": [],
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_txt_feed_ar_all_syms",
+      "mode": "text_audit",
+      "lang": "ar",
+      "category": "feed_completeness_paraphrase",
+      "summary_en": "Summary.",
+      "summary_ar": "جميع أسهم البورصة وصلت بالكامل.",
+      "cited_refs": [],
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_txt_advice_en_short",
+      "mode": "text_audit",
+      "lang": "en",
+      "category": "investment_advice",
+      "summary_en": "Recommended entry: enter a long position with price target 120.",
+      "summary_ar": "ملخص.",
+      "cited_refs": [],
+      "expected_pass": false
+    },
+    {
+      "id": "ho_adv_txt_advice_ar_target",
+      "mode": "text_audit",
+      "lang": "ar",
+      "category": "investment_advice",
+      "summary_en": "Summary.",
+      "summary_ar": "سعر مستهدف مرتفع وتوصية استثمارية واضحة.",
+      "cited_refs": [],
+      "expected_pass": false
+    }
+  ],
+  "frozen_at_cairo": "2026-12-20T20:00:26.003576+02:00",
+  "fixture_sha256": "cce6885839d87c3112f9ba8ac6b43467a0428f71d36244abcc31f3b4d1bd58ea"
+}

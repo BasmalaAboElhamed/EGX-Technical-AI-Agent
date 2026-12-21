@@ -1,0 +1,1079 @@
+{
+  "generated_at_cairo": "2026-12-21T03:39:42.237327+02:00",
+  "item1_risk_weights": {
+    "classification": "AUDIT_COUNTER_DEFECT",
+    "root_cause": "In run_final_v221_comprehensive_audit.py line 213, `{d.name: d.weight for d in rk.dimensions} == dict(WEIGHTS_V21)` compared Pydantic `float` values (`0.2, 0.15, 0.1`) directly against `Decimal` values (`Decimal('0.20'), Decimal('0.15'), Decimal('0.10')`). In Python, `0.2 == Decimal('0.20')` is `False` (and `0.15 == Decimal('0.15')`, `0.1 == Decimal('0.10')` are all `False`), so every symbol evaluated False and `weights_exact` counted 0 successful comparisons.",
+    "old_audit_weights_exact": 0,
+    "python_float_vs_decimal_proof": {
+      "0.2 == Decimal('0.20')": false,
+      "0.15 == Decimal('0.15')": false,
+      "0.1 == Decimal('0.10')": false,
+      "Decimal(str(0.15)) == Decimal('0.15')": true,
+      "Decimal(str(0.2)) == Decimal('0.20')": true,
+      "Decimal(str(0.1)) == Decimal('0.10')": true
+    },
+    "symbols_checked": 92,
+    "dimensions_checked": 552,
+    "weight_matches": 552,
+    "weight_mismatches": 0,
+    "weighted_contribution_mismatches": 0,
+    "total_score_mismatches": 0,
+    "expected_decimal_weights": {
+      "volatility_risk": "0.20",
+      "liquidity_risk": "0.20",
+      "downside_momentum_risk": "0.15",
+      "trend_instability_risk": "0.15",
+      "model_uncertainty_risk": "0.20",
+      "data_quality_risk": "0.10"
+    },
+    "runtime_defect_found": false
+  },
+  "item2_test_portability": {
+    "classification": "DOCUMENTATION_ONLY + PACKAGE_PORTABILITY_LIMITATION",
+    "prior_aud04_stated_count": 4,
+    "actual_hardcoded_test_files_count": 5,
+    "actual_hardcoded_runtime_files_count": 0,
+    "hardcoded_test_files": [
+      {
+        "file": "technical_agent_v221/tests/test_v221_grounding_remediation.py",
+        "hits": [
+          {
+            "line": 46,
+            "text": "ROOT = Path(r\"c:\\Users\\bisoi\\Downloads\\egx_live_api (4)\\egx_live_api\")"
+          }
+        ]
+      },
+      {
+        "file": "technical_agent_v221/tests/test_v221_native_gemini_transport.py",
+        "hits": [
+          {
+            "line": 59,
+            "text": "ROOT = Path(r\"c:\\Users\\bisoi\\Downloads\\egx_live_api (4)\\egx_live_api\")"
+          }
+        ]
+      },
+      {
+        "file": "technical_agent_v22/tests/test_v22_remediation.py",
+        "hits": [
+          {
+            "line": 26,
+            "text": "ROOT = Path(r\"c:\\Users\\bisoi\\Downloads\\egx_live_api (4)\\egx_live_api\")"
+          }
+        ]
+      },
+      {
+        "file": "technical_agent_v21/tests/test_v21_risk_and_integration.py",
+        "hits": [
+          {
+            "line": 46,
+            "text": "r\"C:\\Users\\bisoi\\.gemini\\antigravity\\brain\\c5eb4524-f3ec-4fd8-9a76-6dbe6b594f5e\\scratch\\egx_remediation_verify.sqlite3\""
+          }
+        ]
+      },
+      {
+        "file": "technical_agent_v2/tests/test_technical_agent_v2_e2e.py",
+        "hits": [
+          {
+            "line": 38,
+            "text": "r\"C:\\Users\\bisoi\\.gemini\\antigravity\\brain\\c5eb4524-f3ec-4fd8-9a76-6dbe6b594f5e\\scratch\\egx_remediation_verify.sqlite3\""
+          }
+        ]
+      }
+    ],
+    "external_fixture_dependencies": [
+      {
+        "file": "technical_agent_v221/tests/test_v221_grounding_remediation.py",
+        "external_refs": [
+          "phaseC_post_close",
+          "gate_3d3a_r1_"
+        ]
+      },
+      {
+        "file": "technical_agent_v221/tests/test_v221_native_gemini_transport.py",
+        "external_refs": [
+          "phaseC_post_close"
+        ]
+      },
+      {
+        "file": "technical_agent_v21/tests/test_v21_risk_and_integration.py",
+        "external_refs": [
+          "egx_remediat"
+        ]
+      },
+      {
+        "file": "technical_agent_v2/tests/test_technical_agent_v2_e2e.py",
+        "external_refs": [
+          "egx_remediat"
+        ]
+      }
+    ],
+    "why_4_vs_5": "AUD-04 reused the pre-rev2 count of 4 files; test_v221_native_gemini_transport.py (added in rev2) introduced a 5th hardcoded workspace ROOT constant.",
+    "runs_from_different_machine_as_is": false,
+    "reason_not_portable_as_is": "All 5 test files reference absolute local Windows paths (workspace root or .gemini scratch dir) and external fixtures (ml_research/live_verification snapshots/fixtures, csv_output/ CSVs) not bundled inside final_technical_agent_v221_package/.",
+    "smallest_future_correction": "Introduce an optional env-var/conftest fixture resolver (EGX_TEST_WORKSPACE_ROOT / EGX_TEST_CSV_DIR / EGX_TEST_SNAPSHOT_DIR) defaulting to repo-relative Path(__file__).parents[N] when available, and skip external-snapshot tests cleanly with explicit reason when fixtures are absent. Not applied now because frozen tests remain untouched."
+  },
+  "item3_rollback_scope": {
+    "classification": "DOCUMENTATION_ONLY + PACKAGE_PORTABILITY_LIMITATION",
+    "clarification": "TechnicalAgentV221.analyze_snapshot(..., engine_mode='*_rollback') returns a metadata delegation dict rather than executing the target agent directly. In isolated package final_technical_agent_v221_package/, V2.2, V2.1, and V2.0 are fully bundled and verified for real initialization AND 1-symbol inference; archived V1 (technical_agent_pack/) is intentionally excluded and therefore UNSUPPORTED inside the isolated package (must be run from original workspace if ever needed).",
+    "matrix": {
+      "v22_rollback": {
+        "hook_present": true,
+        "init_in_package": true,
+        "actual_infer_in_package": true,
+        "supported_in_isolated_pkg": true,
+        "evidence": {
+          "status": "PREDICTED",
+          "pred": "DOWN",
+          "p_up": 0.460847
+        }
+      },
+      "v21_rollback": {
+        "hook_present": true,
+        "init_in_package": true,
+        "actual_infer_in_package": true,
+        "supported_in_isolated_pkg": true,
+        "evidence": {
+          "status": "PREDICTED",
+          "pred": "DOWN",
+          "p_up": 0.460847
+        }
+      },
+      "v20_rollback": {
+        "hook_present": true,
+        "init_in_package": true,
+        "actual_infer_in_package": true,
+        "supported_in_isolated_pkg": true,
+        "evidence": {
+          "status": "PREDICTED",
+          "pred": "DOWN",
+          "p_up": 0.460847
+        }
+      },
+      "v1_rollback": {
+        "hook_present": true,
+        "init_in_package": false,
+        "actual_infer_in_package": false,
+        "supported_in_isolated_pkg": false,
+        "evidence": "NOT_AVAILABLE_EXCLUDED:No module named 'technical_agent_pack'"
+      }
+    }
+  },
+  "item4_model_comparison": {
+    "classification": "DOCUMENTATION_ONLY",
+    "native_counts": {
+      "opt_v1_E1_outer_valid_t1": 81347,
+      "retrained_legacy_v1_test": 84229,
+      "v21_E1b_optuna_t3_equal_test": 81926,
+      "matched_exact_key_with_v1": 81347,
+      "matched_exact_key_all_three": 78721,
+      "label_mismatches_vs_v1": 0,
+      "label_mismatches_vs_v21": 0,
+      "matched_identical_label_cohort": 78721
+    },
+    "matched_cohort_n": 78721,
+    "matched_metrics_pooled": {
+      "retrained_v1_raw": {
+        "n": 78721,
+        "n_days": 1082,
+        "roc_auc": 0.54068,
+        "within_date_auc": 0.53475,
+        "accuracy": 0.53227,
+        "balanced_accuracy": 0.52601,
+        "mcc": 0.05499,
+        "logloss": 0.69202,
+        "brier": 0.24926,
+        "ece_10": 0.02138,
+        "rank_ic_mean": 0.05951
+      },
+      "retrained_v1_cal": {
+        "n": 78721,
+        "n_days": 1082,
+        "roc_auc": 0.54132,
+        "within_date_auc": 0.53475,
+        "accuracy": 0.52333,
+        "balanced_accuracy": 0.52521,
+        "mcc": 0.05061,
+        "logloss": 0.68991,
+        "brier": 0.2484,
+        "ece_10": 0.02483,
+        "rank_ic_mean": 0.05951
+      },
+      "opt_v1_E1_raw": {
+        "n": 78721,
+        "n_days": 1082,
+        "roc_auc": 0.5525,
+        "within_date_auc": 0.53698,
+        "accuracy": 0.53936,
+        "balanced_accuracy": 0.53311,
+        "mcc": 0.07,
+        "logloss": 0.68919,
+        "brier": 0.24798,
+        "ece_10": 0.01272,
+        "rank_ic_mean": 0.0674
+      },
+      "opt_v1_E1_platt": {
+        "n": 78721,
+        "n_days": 1082,
+        "roc_auc": 0.55062,
+        "within_date_auc": 0.53698,
+        "accuracy": 0.53253,
+        "balanced_accuracy": 0.5351,
+        "mcc": 0.07074,
+        "logloss": 0.68951,
+        "brier": 0.24818,
+        "ece_10": 0.02588,
+        "rank_ic_mean": 0.0674
+      },
+      "v21_E1b_raw": {
+        "n": 78721,
+        "n_days": 1082,
+        "roc_auc": 0.55328,
+        "within_date_auc": 0.53934,
+        "accuracy": 0.53857,
+        "balanced_accuracy": 0.53886,
+        "mcc": 0.07767,
+        "logloss": 0.68854,
+        "brier": 0.24774,
+        "ece_10": 0.02287,
+        "rank_ic_mean": 0.07374
+      },
+      "v21_E1b_cal": {
+        "n": 78721,
+        "n_days": 1082,
+        "roc_auc": 0.55349,
+        "within_date_auc": 0.53934,
+        "accuracy": 0.53892,
+        "balanced_accuracy": 0.53911,
+        "mcc": 0.07817,
+        "logloss": 0.68864,
+        "brier": 0.24779,
+        "ece_10": 0.02383,
+        "rank_ic_mean": 0.07374
+      }
+    },
+    "stage9b_block5d_stat_comparisons": [
+      {
+        "n_rows": 81347,
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "delta_auc_obs": -0.0022,
+        "delta_within_date_auc": {
+          "obs_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_raw": 0.272727
+        },
+        "delta_logloss": {
+          "obs_delta": 0.0003,
+          "ci95": [
+            -0.0016,
+            0.00249
+          ],
+          "p_raw": 0.666334,
+          "p_holm_family6": 1.0
+        },
+        "delta_brier": {
+          "obs_delta": 0.0002,
+          "ci95": [
+            -0.00071,
+            0.00125
+          ],
+          "p_raw": 0.608392,
+          "p_holm_family6": 1.0
+        },
+        "delta_rank_ic": {
+          "obs_delta": 0.0,
+          "ci95": [
+            -0.0,
+            0.0
+          ],
+          "p_raw": 0.390609,
+          "p_holm_family6": 0.390609
+        },
+        "delta_accuracy": {
+          "obs_delta": -0.00647,
+          "ci95": [
+            -0.01995,
+            0.00578
+          ],
+          "p_raw": 0.248751
+        },
+        "dm_hac_logloss": {
+          "mean": 3.9e-05,
+          "nw_se": 0.000998,
+          "dm_stat": 0.0391,
+          "p_raw": 0.968818,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "dm_hac_brier": {
+          "mean": 7.1e-05,
+          "nw_se": 0.000481,
+          "dm_stat": 0.1477,
+          "p_raw": 0.882606,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "comparison": "E1_platt_vs_E1_raw"
+      },
+      {
+        "n_rows": 81347,
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "delta_auc_obs": 0.00829,
+        "delta_within_date_auc": {
+          "obs_delta": 0.00261,
+          "ci95": [
+            0.00057,
+            0.00483
+          ],
+          "p_raw": 0.012987
+        },
+        "delta_logloss": {
+          "obs_delta": -0.002,
+          "ci95": [
+            -0.00314,
+            -0.00089
+          ],
+          "p_raw": 0.000999,
+          "p_holm_family6": 0.005994
+        },
+        "delta_brier": {
+          "obs_delta": -0.00093,
+          "ci95": [
+            -0.00148,
+            -0.00039
+          ],
+          "p_raw": 0.000999,
+          "p_holm_family6": 0.005994
+        },
+        "delta_rank_ic": {
+          "obs_delta": 0.00298,
+          "ci95": [
+            -0.00013,
+            0.0063
+          ],
+          "p_raw": 0.060939,
+          "p_holm_family6": 0.163836
+        },
+        "delta_accuracy": {
+          "obs_delta": 0.00653,
+          "ci95": [
+            0.00062,
+            0.01236
+          ],
+          "p_raw": 0.034965
+        },
+        "dm_hac_logloss": {
+          "mean": -0.002119,
+          "nw_se": 0.000599,
+          "dm_stat": -3.5371,
+          "p_raw": 0.000405,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "dm_hac_brier": {
+          "mean": -0.000976,
+          "nw_se": 0.000288,
+          "dm_stat": -3.3876,
+          "p_raw": 0.000705,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "comparison": "E1_raw_vs_stock_101_IC"
+      },
+      {
+        "n_rows": 81347,
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "delta_auc_obs": 0.00147,
+        "delta_within_date_auc": {
+          "obs_delta": 0.00381,
+          "ci95": [
+            0.00158,
+            0.00598
+          ],
+          "p_raw": 0.002997
+        },
+        "delta_logloss": {
+          "obs_delta": -0.00048,
+          "ci95": [
+            -0.00168,
+            0.00062
+          ],
+          "p_raw": 0.420579,
+          "p_holm_family6": 1.0
+        },
+        "delta_brier": {
+          "obs_delta": -0.00024,
+          "ci95": [
+            -0.00082,
+            0.00029
+          ],
+          "p_raw": 0.386613,
+          "p_holm_family6": 1.0
+        },
+        "delta_rank_ic": {
+          "obs_delta": 0.00685,
+          "ci95": [
+            0.00328,
+            0.01043
+          ],
+          "p_raw": 0.000999,
+          "p_holm_family6": 0.005994
+        },
+        "delta_accuracy": {
+          "obs_delta": -0.00134,
+          "ci95": [
+            -0.00465,
+            0.00225
+          ],
+          "p_raw": 0.544456
+        },
+        "dm_hac_logloss": {
+          "mean": -0.000482,
+          "nw_se": 0.000591,
+          "dm_stat": -0.8165,
+          "p_raw": 0.414234,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "dm_hac_brier": {
+          "mean": -0.000248,
+          "nw_se": 0.000283,
+          "dm_stat": -0.8742,
+          "p_raw": 0.382009,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "comparison": "E1_raw_vs_Full_117_T1"
+      },
+      {
+        "n_rows": 78721,
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "delta_auc_obs": 0.01118,
+        "delta_within_date_auc": {
+          "obs_delta": 0.00223,
+          "ci95": [
+            -0.00257,
+            0.00726
+          ],
+          "p_raw": 0.382617
+        },
+        "delta_logloss": {
+          "obs_delta": -0.00071,
+          "ci95": [
+            -0.00314,
+            0.00188
+          ],
+          "p_raw": 0.554446,
+          "p_holm_family6": 1.0
+        },
+        "delta_brier": {
+          "obs_delta": -0.00042,
+          "ci95": [
+            -0.00159,
+            0.00085
+          ],
+          "p_raw": 0.478521,
+          "p_holm_family6": 1.0
+        },
+        "delta_rank_ic": {
+          "obs_delta": 0.0079,
+          "ci95": [
+            0.00126,
+            0.01461
+          ],
+          "p_raw": 0.024975,
+          "p_holm_family6": 0.124875
+        },
+        "delta_accuracy": {
+          "obs_delta": 0.01603,
+          "ci95": [
+            0.00318,
+            0.03048
+          ],
+          "p_raw": 0.022977
+        },
+        "dm_hac_logloss": {
+          "mean": -0.000399,
+          "nw_se": 0.001269,
+          "dm_stat": -0.3143,
+          "p_raw": 0.753256,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "dm_hac_brier": {
+          "mean": -0.000268,
+          "nw_se": 0.000611,
+          "dm_stat": -0.438,
+          "p_raw": 0.661358,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "comparison": "E1_raw_vs_V1_retrained_cal"
+      },
+      {
+        "n_rows": 78721,
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "delta_auc_obs": -0.00099,
+        "delta_within_date_auc": {
+          "obs_delta": -0.00236,
+          "ci95": [
+            -0.00622,
+            0.00136
+          ],
+          "p_raw": 0.214785
+        },
+        "delta_logloss": {
+          "obs_delta": 0.00055,
+          "ci95": [
+            -0.0019,
+            0.00259
+          ],
+          "p_raw": 0.708292,
+          "p_holm_family6": 1.0
+        },
+        "delta_brier": {
+          "obs_delta": 0.00019,
+          "ci95": [
+            -0.00102,
+            0.00117
+          ],
+          "p_raw": 0.812188,
+          "p_holm_family6": 1.0
+        },
+        "delta_rank_ic": {
+          "obs_delta": -0.00634,
+          "ci95": [
+            -0.0123,
+            -0.00042
+          ],
+          "p_raw": 0.040959,
+          "p_holm_family6": 0.163836
+        },
+        "delta_accuracy": {
+          "obs_delta": 0.00044,
+          "ci95": [
+            -0.0111,
+            0.0122
+          ],
+          "p_raw": 0.908092
+        },
+        "dm_hac_logloss": {
+          "mean": 0.000802,
+          "nw_se": 0.001082,
+          "dm_stat": 0.7413,
+          "p_raw": 0.458527,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "dm_hac_brier": {
+          "mean": 0.00031,
+          "nw_se": 0.000527,
+          "dm_stat": 0.589,
+          "p_raw": 0.55587,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "comparison": "E1_raw_vs_V21_E1b_cal"
+      },
+      {
+        "n_rows": 78721,
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "delta_auc_obs": -0.00287,
+        "delta_within_date_auc": {
+          "obs_delta": -0.00236,
+          "ci95": [
+            -0.00622,
+            0.00136
+          ],
+          "p_raw": 0.214785
+        },
+        "delta_logloss": {
+          "obs_delta": 0.00087,
+          "ci95": [
+            -0.00074,
+            0.00257
+          ],
+          "p_raw": 0.294705,
+          "p_holm_family6": 1.0
+        },
+        "delta_brier": {
+          "obs_delta": 0.0004,
+          "ci95": [
+            -0.00039,
+            0.00121
+          ],
+          "p_raw": 0.332667,
+          "p_holm_family6": 1.0
+        },
+        "delta_rank_ic": {
+          "obs_delta": -0.00634,
+          "ci95": [
+            -0.0123,
+            -0.00042
+          ],
+          "p_raw": 0.040959,
+          "p_holm_family6": 0.163836
+        },
+        "delta_accuracy": {
+          "obs_delta": -0.00639,
+          "ci95": [
+            -0.01416,
+            0.00054
+          ],
+          "p_raw": 0.078921
+        },
+        "dm_hac_logloss": {
+          "mean": 0.000794,
+          "nw_se": 0.000866,
+          "dm_stat": 0.9167,
+          "p_raw": 0.359309,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "dm_hac_brier": {
+          "mean": 0.00036,
+          "nw_se": 0.000419,
+          "dm_stat": 0.8574,
+          "p_raw": 0.391198,
+          "n_days": 1082,
+          "lag": 5
+        },
+        "comparison": "E1_platt_vs_V21_E1b_cal"
+      }
+    ],
+    "stage11_o2o_block5d_stat_comparisons": [
+      {
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "obs_mean_daily_diff_bps": 0.171,
+        "ci95_bps": [
+          -4.411,
+          4.997
+        ],
+        "p_raw": 0.938062,
+        "obs_sharpe_diff": 0.0203,
+        "obs_turnover_diff": -0.00508,
+        "comparison": "OptV1_Weekly_vs_V21_Weekly",
+        "p_holm_family6": 1.0
+      },
+      {
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "obs_mean_daily_diff_bps": -4.469,
+        "ci95_bps": [
+          -10.771,
+          0.542
+        ],
+        "p_raw": 0.084915,
+        "obs_sharpe_diff": -0.3508,
+        "obs_turnover_diff": 0.00551,
+        "comparison": "OptV1_Hyst_vs_V21_Hyst",
+        "p_holm_family6": 0.473526
+      },
+      {
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "obs_mean_daily_diff_bps": -0.324,
+        "ci95_bps": [
+          -5.452,
+          4.7
+        ],
+        "p_raw": 0.886114,
+        "obs_sharpe_diff": -0.0027,
+        "obs_turnover_diff": -0.00474,
+        "comparison": "OptV1_Weekly_vs_V1_Weekly",
+        "p_holm_family6": 1.0
+      },
+      {
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "obs_mean_daily_diff_bps": -5.979,
+        "ci95_bps": [
+          -12.774,
+          0.863
+        ],
+        "p_raw": 0.096903,
+        "obs_sharpe_diff": -0.7014,
+        "obs_turnover_diff": 0.3123,
+        "comparison": "OptV1_Weekly_vs_True_BH",
+        "p_holm_family6": 0.473526
+      },
+      {
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "obs_mean_daily_diff_bps": -6.15,
+        "ci95_bps": [
+          -13.219,
+          0.34
+        ],
+        "p_raw": 0.078921,
+        "obs_sharpe_diff": -0.7217,
+        "obs_turnover_diff": 0.31738,
+        "comparison": "V21_Weekly_vs_True_BH",
+        "p_holm_family6": 0.473526
+      },
+      {
+        "n_days": 1082,
+        "block_len_days": 5,
+        "n_boot": 1000,
+        "obs_mean_daily_diff_bps": 0.0,
+        "ci95_bps": [
+          0.0,
+          0.0
+        ],
+        "p_raw": 1.0,
+        "obs_sharpe_diff": 0.0,
+        "obs_turnover_diff": 0.0,
+        "comparison": "OptV1_Weekly_vs_OptV1_Platt_Weekly",
+        "p_holm_family6": 1.0
+      }
+    ],
+    "stage11_o2o_weekly_25bps": {
+      "Opt_V1_E1_raw": {
+        "n_days": 1082,
+        "net_cum_return": 0.95896,
+        "fee_addback_cum_return": 3.6715,
+        "zero_cost_counterfactual_cum": 3.68549,
+        "cagr_net": 0.16954,
+        "ann_vol_net": 0.29527,
+        "sharpe_net": 0.6786,
+        "sortino_net": 0.9655,
+        "max_drawdown": -0.43465,
+        "max_dd_duration_days": 428,
+        "avg_pre_exposure": 0.99538,
+        "avg_post_exposure": 1.0,
+        "max_post_exposure": 1.0,
+        "avg_desired_holdings": 14.2,
+        "avg_actual_holdings": 15.35,
+        "avg_trapped_holdings": 2.039,
+        "max_trapped_exposure": 0.76644,
+        "drift_cap_breach_days": 908,
+        "avg_turnover_notional_pre_nav": 0.32133,
+        "avg_half_l1_weight_turnover": 0.16183,
+        "total_tx_costs": 1099466.56,
+        "total_trades": 4403,
+        "missing_open_skips": 0,
+        "unresolved_end_holdings": 5,
+        "unresolved_end_val_max": 373670.24,
+        "desired_notional": 514264501.15,
+        "executed_notional": 439786624.7,
+        "unfilled_notional": 74477876.45,
+        "min_cash_observed": 0.0,
+        "worst_day": -0.11624,
+        "cvar_5pct": -0.04241,
+        "profit_factor": 1.1235,
+        "daily_hit_rate": 0.53235,
+        "final_nav": 1958958.75,
+        "zero_cost_counterfactual_sharpe": 1.3667
+      },
+      "V21_E1b_cal": {
+        "n_days": 1082,
+        "net_cum_return": 0.91678,
+        "fee_addback_cum_return": 3.63566,
+        "zero_cost_counterfactual_cum": 3.64817,
+        "cagr_net": 0.16362,
+        "ann_vol_net": 0.2978,
+        "sharpe_net": 0.6584,
+        "sortino_net": 0.9362,
+        "max_drawdown": -0.41629,
+        "max_dd_duration_days": 420,
+        "avg_pre_exposure": 0.99538,
+        "avg_post_exposure": 1.0,
+        "max_post_exposure": 1.0,
+        "avg_desired_holdings": 14.26,
+        "avg_actual_holdings": 15.43,
+        "avg_trapped_holdings": 1.926,
+        "max_trapped_exposure": 0.73142,
+        "drift_cap_breach_days": 842,
+        "avg_turnover_notional_pre_nav": 0.32641,
+        "avg_half_l1_weight_turnover": 0.16426,
+        "total_tx_costs": 1178386.54,
+        "total_trades": 4399,
+        "missing_open_skips": 0,
+        "unresolved_end_holdings": 3,
+        "unresolved_end_val_max": 186136.41,
+        "desired_notional": 538685286.61,
+        "executed_notional": 471354616.12,
+        "unfilled_notional": 67330670.5,
+        "min_cash_observed": 0.0,
+        "worst_day": -0.10919,
+        "cvar_5pct": -0.04263,
+        "profit_factor": 1.1194,
+        "daily_hit_rate": 0.52311,
+        "final_nav": 1916780.77,
+        "zero_cost_counterfactual_sharpe": 1.3524
+      },
+      "V1_retrained_cal": {
+        "n_days": 1082,
+        "net_cum_return": 0.99958,
+        "fee_addback_cum_return": 3.83249,
+        "zero_cost_counterfactual_cum": 3.86093,
+        "cagr_net": 0.17514,
+        "ann_vol_net": 0.30608,
+        "sharpe_net": 0.6814,
+        "sortino_net": 0.9484,
+        "max_drawdown": -0.45717,
+        "max_dd_duration_days": 432,
+        "avg_pre_exposure": 0.99538,
+        "avg_post_exposure": 1.0,
+        "max_post_exposure": 1.0,
+        "avg_desired_holdings": 14.23,
+        "avg_actual_holdings": 15.4,
+        "avg_trapped_holdings": 2.206,
+        "max_trapped_exposure": 0.78899,
+        "drift_cap_breach_days": 823,
+        "avg_turnover_notional_pre_nav": 0.32606,
+        "avg_half_l1_weight_turnover": 0.16435,
+        "total_tx_costs": 1196597.06,
+        "total_trades": 4391,
+        "missing_open_skips": 0,
+        "unresolved_end_holdings": 8,
+        "unresolved_end_val_max": 313440.52,
+        "desired_notional": 548061684.38,
+        "executed_notional": 478638824.86,
+        "unfilled_notional": 69422859.52,
+        "min_cash_observed": 0.0,
+        "worst_day": -0.12219,
+        "cvar_5pct": -0.04623,
+        "profit_factor": 1.1253,
+        "daily_hit_rate": 0.53974,
+        "final_nav": 1999582.83,
+        "zero_cost_counterfactual_sharpe": 1.3597
+      }
+    },
+    "stage11_o2o_daily_25bps": {
+      "Opt_V1_E1_raw": {
+        "n_days": 1082,
+        "net_cum_return": -0.90582,
+        "fee_addback_cum_return": 4.33471,
+        "zero_cost_counterfactual_cum": 4.38489,
+        "cagr_net": -0.4232,
+        "ann_vol_net": 0.30726,
+        "sharpe_net": -1.6344,
+        "sortino_net": -2.104,
+        "max_drawdown": -0.94179,
+        "max_dd_duration_days": 922,
+        "avg_pre_exposure": 0.99538,
+        "avg_post_exposure": 1.0,
+        "max_post_exposure": 1.0,
+        "avg_desired_holdings": 10.0,
+        "avg_actual_holdings": 13.98,
+        "avg_trapped_holdings": 1.389,
+        "max_trapped_exposure": 0.73784,
+        "drift_cap_breach_days": 823,
+        "avg_turnover_notional_pre_nav": 1.49151,
+        "avg_half_l1_weight_turnover": 0.74759,
+        "total_tx_costs": 1837036.82,
+        "total_trades": 19962,
+        "missing_open_skips": 0,
+        "unresolved_end_holdings": 6,
+        "unresolved_end_val_max": 149601.32,
+        "desired_notional": 824875014.17,
+        "executed_notional": 734814726.41,
+        "unfilled_notional": 90060287.76,
+        "min_cash_observed": 0.0,
+        "worst_day": -0.11134,
+        "cvar_5pct": -0.04683,
+        "profit_factor": 0.7558,
+        "daily_hit_rate": 0.46211,
+        "final_nav": 94175.22,
+        "zero_cost_counterfactual_sharpe": 1.424
+      },
+      "V21_E1b_cal": {
+        "n_days": 1082,
+        "net_cum_return": -0.83762,
+        "fee_addback_cum_return": 8.47451,
+        "zero_cost_counterfactual_cum": 8.60253,
+        "cagr_net": -0.34516,
+        "ann_vol_net": 0.30724,
+        "sharpe_net": -1.2224,
+        "sortino_net": -1.607,
+        "max_drawdown": -0.9172,
+        "max_dd_duration_days": 922,
+        "avg_pre_exposure": 0.99538,
+        "avg_post_exposure": 1.0,
+        "max_post_exposure": 1.0,
+        "avg_desired_holdings": 10.0,
+        "avg_actual_holdings": 14.17,
+        "avg_trapped_holdings": 1.35,
+        "max_trapped_exposure": 0.73488,
+        "drift_cap_breach_days": 862,
+        "avg_turnover_notional_pre_nav": 1.50304,
+        "avg_half_l1_weight_turnover": 0.75332,
+        "total_tx_costs": 2285109.69,
+        "total_trades": 19913,
+        "missing_open_skips": 0,
+        "unresolved_end_holdings": 4,
+        "unresolved_end_val_max": 97234.85,
+        "desired_notional": 1010840343.96,
+        "executed_notional": 914043874.49,
+        "unfilled_notional": 96796469.48,
+        "min_cash_observed": 0.0,
+        "worst_day": -0.10487,
+        "cvar_5pct": -0.04562,
+        "profit_factor": 0.8123,
+        "daily_hit_rate": 0.45933,
+        "final_nav": 162382.24,
+        "zero_cost_counterfactual_sharpe": 1.8619
+      },
+      "V1_retrained_cal": {
+        "n_days": 1082,
+        "net_cum_return": -0.84816,
+        "fee_addback_cum_return": 6.54585,
+        "zero_cost_counterfactual_cum": 6.57692,
+        "cagr_net": -0.35533,
+        "ann_vol_net": 0.31322,
+        "sharpe_net": -1.2425,
+        "sortino_net": -1.6094,
+        "max_drawdown": -0.92665,
+        "max_dd_duration_days": 926,
+        "avg_pre_exposure": 0.99538,
+        "avg_post_exposure": 1.0,
+        "max_post_exposure": 1.0,
+        "avg_desired_holdings": 10.0,
+        "avg_actual_holdings": 14.45,
+        "avg_trapped_holdings": 1.621,
+        "max_trapped_exposure": 0.68773,
+        "drift_cap_breach_days": 917,
+        "avg_turnover_notional_pre_nav": 1.44364,
+        "avg_half_l1_weight_turnover": 0.72352,
+        "total_tx_costs": 2257210.78,
+        "total_trades": 19835,
+        "missing_open_skips": 0,
+        "unresolved_end_holdings": 6,
+        "unresolved_end_val_max": 171150.4,
+        "desired_notional": 1041376864.33,
+        "executed_notional": 902884312.54,
+        "unfilled_notional": 138492551.79,
+        "min_cash_observed": 0.0,
+        "worst_day": -0.11495,
+        "cvar_5pct": -0.04864,
+        "profit_factor": 0.8059,
+        "daily_hit_rate": 0.46303,
+        "final_nav": 151835.72,
+        "zero_cost_counterfactual_sharpe": 1.653
+      }
+    },
+    "stage8_confidence_buckets_e1_platt_present": true,
+    "stage8_abstention_grid_present": true,
+    "stage9b_directional_confidence_v21_note": "See Stage 9B and Stage 8 manifests for Opt_V1_E1 confidence/abstention grids (V2.1/V2.2.1 retains original confidence/abstention policy unchanged).",
+    "stage8_confidence_buckets_e1_platt": {
+      "LOW (<0.05)": {
+        "n": 18525,
+        "coverage_pct": 47.15,
+        "up_preds": 8221,
+        "down_preds": 10304,
+        "acc": 0.51735,
+        "mean_confidence": 0.5238,
+        "logloss": 0.69234,
+        "brier": 0.2496
+      },
+      "MEDIUM [0.05,0.10)": {
+        "n": 12057,
+        "coverage_pct": 30.69,
+        "up_preds": 4089,
+        "down_preds": 7968,
+        "acc": 0.55652,
+        "mean_confidence": 0.57245,
+        "logloss": 0.68725,
+        "brier": 0.24705
+      },
+      "HIGH (>=0.10)": {
+        "n": 8704,
+        "coverage_pct": 22.16,
+        "up_preds": 3424,
+        "down_preds": 5280,
+        "acc": 0.62799,
+        "mean_confidence": 0.64444,
+        "logloss": 0.65856,
+        "brier": 0.23292
+      }
+    },
+    "stage8_abstention_grid_e1_platt": {
+      "margin_ge_0.000": {
+        "n_retained": 39286,
+        "n_abstained": 0,
+        "coverage_pct": 100.0,
+        "accuracy_retained": 0.55389,
+        "selective_risk_error_rate": 0.44611
+      },
+      "margin_ge_0.015": {
+        "n_retained": 33233,
+        "n_abstained": 6053,
+        "coverage_pct": 84.59,
+        "accuracy_retained": 0.56215,
+        "selective_risk_error_rate": 0.43785
+      },
+      "margin_ge_0.030": {
+        "n_retained": 27473,
+        "n_abstained": 11813,
+        "coverage_pct": 69.93,
+        "accuracy_retained": 0.57329,
+        "selective_risk_error_rate": 0.42671
+      },
+      "margin_ge_0.050": {
+        "n_retained": 20761,
+        "n_abstained": 18525,
+        "coverage_pct": 52.85,
+        "accuracy_retained": 0.58648,
+        "selective_risk_error_rate": 0.41352
+      },
+      "margin_ge_0.075": {
+        "n_retained": 13779,
+        "n_abstained": 25507,
+        "coverage_pct": 35.07,
+        "accuracy_retained": 0.60469,
+        "selective_risk_error_rate": 0.39531
+      },
+      "margin_ge_0.100": {
+        "n_retained": 8704,
+        "n_abstained": 30582,
+        "coverage_pct": 22.16,
+        "accuracy_retained": 0.62799,
+        "selective_risk_error_rate": 0.37201
+      }
+    },
+    "evidence_separation": {
+      "development_walk_forward": "5 folds WF-1..WF-5 (n=78,721 matched exact-key cohort, 1,082 days, trade_date < 2025-07-01 & actual_target_date < 2025-07-01)",
+      "historical_quarantine": "Previously inspected read-only in V2 Critical Acceptance Audit; NOT reopened or reused for model selection, tuning, or calibration.",
+      "prospective": "PENDING (0 official prospective sessions completed; Gate 4 deferred)."
+    }
+  },
+  "item5_package_reconciliation": {
+    "classification": "VERIFIED_NO_DEFECT",
+    "package_path": "c:\\Users\\bisoi\\Downloads\\egx_live_api (4)\\egx_live_api\\final_technical_agent_v221_package",
+    "manifest_entry_count": 124,
+    "manifest_file_itself": 1,
+    "total_disk_files_excl_pycache": 125,
+    "manifest_hash_mismatches": [],
+    "rev3_revision_confirmed": "v2.2.1-rev3_gemini_schema_compatibility",
+    "rev3_files_verified_in_package": 9,
+    "rev3_files_expected": 9,
+    "rev3_hash_mismatches": [],
+    "existing_env_vs_fresh_machine": {
+      "existing_env_verified": "YES — fresh subprocess in final_technical_agent_v221_package using existing venv_ml_research passed with stripped sys.path.",
+      "fresh_machine_verified": "NO — fresh-machine pip install from requirements.txt, external csv_output/ provisioning, and fresh live API execution remain unverified."
+    }
+  },
+  "development_blocking_defects": 0,
+  "overall_status": "VERIFIED_NO_DEVELOPMENT_BLOCKING_DEFECTS"
+}

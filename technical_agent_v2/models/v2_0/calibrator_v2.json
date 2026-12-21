@@ -1,0 +1,14 @@
+{
+  "method": "platt",
+  "a": 0.5962391306130255,
+  "b": -0.03257157509995303,
+  "confidence_bands": {
+    "low_max_dist": 0.03,
+    "medium_max_dist": 0.07,
+    "abstain_band": 0.015
+  },
+  "cal_val_range": [
+    "2025-01-01",
+    "2025-06-30"
+  ]
+}

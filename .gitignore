@@ -1,0 +1,44 @@
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Virtual environments & caches
+.venv/
+ml_research/venv_ml_research/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Local databases & archives
+egx.sqlite3
+egx.sqlite3-*
+data/*.sqlite3
+data/*.sqlite3-*
+*.sqlite
+*.db
+*.zip
+*.pdf
+
+# Archived V1 & redundant local package/backups (kept safely on disk)
+technical_agent_pack/
+final_technical_agent_v221_package/
+ml_research/live_verification/backups/
+ml_research/live_verification/outputs/
+ml_research/live_verification/snapshots/
+ml_research/live_verification/Rep/
+ml_research/data/
+ml_research/models/
+ml_research/v1_optimization/artifacts/
+ml_research/v1_optimization/optuna/
+ml_research/v1_optimization/data/
+
+# Antigravity / editor / OS scratch
+.gemini/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
