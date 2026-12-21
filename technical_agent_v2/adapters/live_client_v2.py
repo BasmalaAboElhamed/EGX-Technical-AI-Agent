@@ -129,8 +129,10 @@ def fetch_daily_snapshot_v2(
                 "previous_close": item.get("previous_close"),
                 "volume": item.get("volume"),
                 "traded_value": item.get("traded_value"),
+                "number_of_trades": item.get("number_of_trades"),
                 "currency": str(item.get("currency") or "UNKNOWN").upper(),
                 "is_final": None if is_final_raw is None else bool(is_final_raw),
+                "source_timestamp": item.get("source_timestamp"),
                 "source": "egx_beta_fastapi",
             }
             if sym in bars_by_sym:

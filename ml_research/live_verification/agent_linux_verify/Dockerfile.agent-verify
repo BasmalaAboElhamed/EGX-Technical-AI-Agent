@@ -1,0 +1,30 @@
+# Dedicated isolated Linux verification image for TechnicalAgentV221 Rev3.
+# Separate from production Live Data API image (`egx_live_api:latest`).
+# Zero secrets, zero CSVs, zero models, zero DBs baked into image layers.
+FROM python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1 \
+    PYTHONPATH=/workspace
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/verify
+COPY requirements.agent-verify.lock.txt /opt/verify/requirements.agent-verify.lock.txt
+RUN pip install --no-cache-dir --retries 10 --timeout 120 -r /opt/verify/requirements.agent-verify.lock.txt
+
+COPY verify_linux_env.py /opt/verify/verify_linux_env.py
+
+RUN useradd -m -u 10001 -s /usr/sbin/nologin appuser \
+    && mkdir -p /tmp/verify_out /workspace \
+    && chown -R appuser:appuser /tmp/verify_out /opt/verify
+
+USER appuser
+WORKDIR /workspace

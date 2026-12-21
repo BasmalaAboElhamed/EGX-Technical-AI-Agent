@@ -145,7 +145,8 @@ class TechnicalAgentV22Output(BaseModel):
     # Frozen V2.0/V2.1 predictive outputs (unchanged model recipe!)
     prediction: Optional[Literal["UP", "DOWN"]] = None
     probability_semantics: str = "P(UP | non-flat)"
-    calibration_passes: int = 1
+    # Actual Platt calibration execution count: 1 for PREDICTED symbols, 0 for excluded symbols.
+    calibration_passes: int = 0
     abstain_recommended: bool = False
     prob_raw: Optional[float] = None
     prob_up_calibrated: Optional[float] = None

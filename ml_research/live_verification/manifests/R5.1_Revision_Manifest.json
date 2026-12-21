@@ -1,0 +1,305 @@
+{
+  "manifest_id": "R5.1_Revision_Manifest",
+  "stage": "R5.1_Pre_Publication_Blocker_Remediation",
+  "created_at_utc": "2026-12-21T19:32:15.428774+00:00",
+  "created_at_cairo": "2026-12-21T21:32:15.467188+02:00",
+  "base_published_git_commit": "2f4ead7838937b6e48c194859fbf1ea9f3d2e7a2",
+  "git_branch": "main",
+  "git_tracked_count": 247,
+  "git_staged_count": 0,
+  "git_diff_check_exit_code": 0,
+  "parent_manifest_lineage": {
+    "r4_manifest_path": "ml_research/live_verification/manifests/final_accepted_revision_manifest.json",
+    "r4_manifest_sha256": "f22d714b3053f7cc4b3125a7e5b02d3726d1638c7fca143c26e6b147397ea4da",
+    "r4_manifest_preserved_byte_identical": true,
+    "revision_id": "v2.2.1-rev4_r2_r4_remediated",
+    "r51_overlay": "r5.1-pre-publication-blocker-remediation-20261221"
+  },
+  "model_recipe_unchanged": {
+    "model_name": "E1b_optuna_t3_equal",
+    "model_version": "v2.0",
+    "active_serving_members": [
+      "lightgbm",
+      "lightgbm_t3"
+    ],
+    "member_weights": {
+      "lightgbm": 0.5,
+      "lightgbm_t3": 0.5
+    },
+    "n_features": 71,
+    "calibrator": "calibrator_v2.json (single Platt pass)",
+    "risk_policy_version": "v2.2_conservative_temporal_dq10",
+    "explanation_policy_version": "v2.2.1_constrained_structured_grounding"
+  },
+  "blocker_verdicts": {
+    "B1_readme_trailing_whitespace": "RESOLVED",
+    "B2_strict_minimal_container_integrity_allowlist": "RESOLVED",
+    "B3_gitignore_sqlite3_coverage": "RESOLVED",
+    "B4_clean_clone_and_restricted_data_governance": "PENDING_USER_DECISION"
+  },
+  "r51_modified_files": {
+    ".gitignore": {
+      "blocker": "B3",
+      "reason": "Add *.sqlite3 rule so local SQLite fixtures are ignored while keeping tracked count at 247 and leaving all DB files untouched.",
+      "original_sha256_pre_r51": "5e46b9b24820c3957ca8a46918594ed270c1d8900e36c649304e5a4118587ffa",
+      "revised_sha256_r51": "cb09bd003fba3635e6f0f0bb98f2cae3c7c669785710337d80b7593c4a1511e6",
+      "backup_path": "ml_research/live_verification/backups/r51_pre_remediation_20261221/.gitignore",
+      "backup_sha256_matches_pre_r51": true
+    },
+    "README.md": {
+      "blocker": "B1",
+      "reason": "Remove two trailing spaces on line 3 only so git diff --check exits 0.",
+      "original_sha256_pre_r51": "7ab29b4c4d5b6c40d9aa5405df9aff70b63064ba6a71d008b450e08828962d8f",
+      "revised_sha256_r51": "d66f934f9ccee9bc83b9be56289ed2c8c6ac01666be5436b95e0493d3313631d",
+      "backup_path": "ml_research/live_verification/backups/r51_pre_remediation_20261221/README.md",
+      "backup_sha256_matches_pre_r51": true
+    },
+    "tests/revision_integrity.py": {
+      "blocker": "B2",
+      "reason": "Replace permissive allow_unmounted_missing boolean and >=100 count loophole with strict explicit allowed_unmounted_paths allowlist derived from reviewed docker-compose.agent-verify.r2.yml policy; enforce path validation and verify every present protected file.",
+      "original_sha256_pre_r51": "4cb25a92d51be33edcdde92b9b236c296e362837e9208acfc015fa599a0fcd2a",
+      "revised_sha256_r51": "d8bedeaa45aa83e2c273ecdf3928c7e15730d12581e25169a7391d0f6714e7b2",
+      "backup_path": "ml_research/live_verification/backups/r51_pre_remediation_20261221/tests/revision_integrity.py",
+      "backup_sha256_matches_pre_r51": true
+    },
+    "tests/test_r2_revision_aware_integrity.py": {
+      "blocker": "B2",
+      "reason": "Update real-workspace integrity test to use explicit allowlist policy and add 9 targeted B2 positive/negative tests (13 pytest nodes with parametrized traversal checks).",
+      "original_sha256_pre_r51": "93fe509f7324b8b4b97651bf2efd9a15cc2332e5ee0e9d464c07b0b20a476609",
+      "revised_sha256_r51": "cbb28d34e7ff83c603eb128d68a0e217815b1a4648dc4189a68cf806c4fc3c82",
+      "backup_path": "ml_research/live_verification/backups/r51_pre_remediation_20261221/tests/test_r2_revision_aware_integrity.py",
+      "backup_sha256_matches_pre_r51": true
+    },
+    "technical_agent_v22/tests/test_v22_remediation.py": {
+      "blocker": "B2",
+      "reason": "Update test_31_frozen_manifest_intact to pass get_hardened_container_unmounted_allowlist when EGX_MINIMAL_CONTAINER_MOUNTS=1 and None otherwise.",
+      "original_sha256_pre_r51": "76cd1fb6a3430bc77a5953539ecd981bc36b61b4903f67f805c9561f880ebfa6",
+      "revised_sha256_r51": "780c300e0629d7ec9331231df3611905bd8243fdb1f2eef8728ee6a4e7a1c9d2",
+      "backup_path": "ml_research/live_verification/backups/r51_pre_remediation_20261221/technical_agent_v22/tests/test_v22_remediation.py",
+      "backup_sha256_matches_pre_r51": true,
+      "original_manifest_sha256_v22": "109ad4468db08307e4529589d2ddbffa2261cfb0757f48f2f0c37c7ac733c7ea",
+      "original_r2_r4_backup_path": "ml_research/live_verification/backups/r2_r4_pre_remediation_20261221/technical_agent_v22/tests/test_v22_remediation.py"
+    },
+    "ml_research/live_verification/manifests/authorized_revision_ledger_secondary.json": {
+      "blocker": "B2",
+      "reason": "Update recorded revised_sha256 for technical_agent_v22/tests/test_v22_remediation.py while preserving original v22_implementation_manifest.json byte-for-byte.",
+      "original_sha256_pre_r51": "e3bf8da81d31605095bd3cd0c0d4e7dd7c97f2706397b2de681edc9d676987df",
+      "revised_sha256_r51": "c1555d9059beec100a29b393c2f323ab4afa3137d9860e811eaba38bb0f6f076"
+    }
+  },
+  "all_git_modified_files_sha256": {
+    ".gitignore": "cb09bd003fba3635e6f0f0bb98f2cae3c7c669785710337d80b7593c4a1511e6",
+    "INDEPENDENT_RISK_AGENT_INTEGRATION_CONTRACT.md": "09e2b541cfba35dd34817c89f8da6d7326abdfd30c3966a44547b715df177532",
+    "QUICKSTART.md": "0939186c4544771d2b0c78a9829916e53e29351e538d739a20ec6d618fd4ba65",
+    "README.md": "d66f934f9ccee9bc83b9be56289ed2c8c6ac01666be5436b95e0493d3313631d",
+    "TROUBLESHOOTING.md": "01b4efa39db4f778c14db7d7c6c27886b3b22d8fad9fc5b90f41a748391423c3",
+    "pytest.ini": "074a3115bda8416af96d330b29b6d6a13934e8276cebd21ac30729ffe50f9d65",
+    "technical_agent_v2/adapters/live_client_v2.py": "ac111e2e516389feff8b04d25055a7362978db0e86a8a85a9a2289c4595a108d",
+    "technical_agent_v2/tests/test_technical_agent_v2_e2e.py": "79d2d4db3c58a0016f2c45c7e0ef528ea6a462a3212766e1c8920bbdb9676984",
+    "technical_agent_v2/tools/inference_v2.py": "923b57c53a4203929bbf17363ad63140f2df0f99ea83eae9c841bffc7714b4fe",
+    "technical_agent_v21/tests/test_v21_risk_and_integration.py": "8db8f1da1f855e01927253b9264b20b1719257c0089c5bb2a73953b5ace672a5",
+    "technical_agent_v22/schemas.py": "f1e8e57d9c95a6a4bd78d0e84148d8db21ad9baf2c6f4ed61a9678aaa3be4a6e",
+    "technical_agent_v22/tests/test_v22_remediation.py": "780c300e0629d7ec9331231df3611905bd8243fdb1f2eef8728ee6a4e7a1c9d2",
+    "technical_agent_v221/tests/test_v221_grounding_remediation.py": "c50f5e3def55752f329a53cbe2b43b15ce4394d1a41ab980d0a8e3fcd6c8b034",
+    "technical_agent_v221/tests/test_v221_native_gemini_transport.py": "de4f16d08b846245838fa061d8c59d5c36a79f971faa98454a65bb8e288c34ff"
+  },
+  "integrity_and_preservation_verification": {
+    "historical_361_via_ledger": {
+      "ok": true,
+      "total_historical_entries": 361,
+      "unchanged_verified": 357,
+      "authorized_revisions_verified": 4,
+      "authorized_unmounted_missing": 0
+    },
+    "hardened_container_mount_policy_split": {
+      "mounted_verified": 135,
+      "explicitly_excluded": 226,
+      "excluded_breakdown": {
+        ".env": 1,
+        "Dockerfile": 1,
+        "Historical Data collector/": 108,
+        "data/egx.sqlite3": 1,
+        "docker-compose.yml": 1,
+        "egx.sqlite3": 1,
+        "ml_research/models/": 9,
+        "ml_research/reports/": 40,
+        "technical_agent_pack/": 64
+      }
+    },
+    "secondary_manifests_via_ledger": [
+      {
+        "ok": true,
+        "manifest": "v22_implementation_manifest.json",
+        "total_entries": 12,
+        "unchanged_verified": 10,
+        "authorized_revisions_verified": 2
+      },
+      {
+        "ok": true,
+        "manifest": "v221_rev3_implementation_manifest.json",
+        "total_entries": 9,
+        "unchanged_verified": 7,
+        "authorized_revisions_verified": 2
+      }
+    ],
+    "preserved_historical_manifests_sha256": {
+      "ml_research/v1_optimization/manifests/approved_current_state_manifest.json": "13ac7bf4829a94abc9430bd9a0604156c0d65e2288c18b05cacc883ee4e3d65e",
+      "ml_research/live_verification/manifests/v22_implementation_manifest.json": "6a76457d5acd2b975caa96e9f5a755564885370eb499fa581f6345ea48d2fff2",
+      "ml_research/live_verification/manifests/v221_rev3_implementation_manifest.json": "6d79e722e93e6b48851e080e56d5dcf95d6ce24af2f8beef09effe4a4440ccce",
+      "ml_research/live_verification/manifests/final_accepted_revision_manifest.json": "f22d714b3053f7cc4b3125a7e5b02d3726d1638c7fca143c26e6b147397ea4da",
+      "ml_research/live_verification/manifests/post_catboost_lazy_import_manifest.json": "211b5f7883225cb68841ef7200432614daf61bdcce6be08d163480aacda4d5eb",
+      "ml_research/live_verification/manifests/authorized_revision_ledger.json": "99e45f5e38ca0a33aa38238bc2c94234807f6208da8bdfd835ff76dc59e0e226"
+    },
+    "model_files_verified_in_historical_manifest": "24/24",
+    "csv_100_dict_json_sha256": "5cead989097561c5f32b1e4c621fd0fcf86cfd6ea7d7f99aa8941db20cd9b176",
+    "sqlite_dbs_unchanged": {
+      "egx.sqlite3": "25fbeb8492e3c3f7b27b42650ed7694e938508dbd8407b960faa8dc3f69a7275",
+      "data/egx.sqlite3": "8c40f69e70081b6282254a10e9449d037cc80e5b8d787ecfb5d1da806fed4a72",
+      "ml_research/live_verification/fixtures/egx_remediation_verify.sqlite3": "3f02c4996053c334917dbefd5453824e65f6fe2283d83a3fd63cdfb04d5aa50f"
+    },
+    "snapshots_unchanged": {
+      "dec20_phaseA": "4d04158c0bf4054345f16829f72af924ae7c50e637043c1955c64dc92c724dd9",
+      "dec20_phaseB": "5fba5a1b08544cdf498ccfe51ee358a32122633fcda96fa048612d936cea0f9a",
+      "dec20_phaseC": "a2e6f64961cb4225afb4343bbb05f75058846985f6884f13943a727f021ac23b",
+      "dec21_phaseA": "2aac179ffb651d512e1fd17fd0950b8cd2bf3248110affd7cce172f58d23a1f8",
+      "dec21_phaseB": "ea7c472a08036702b063f54194087e1f7ce194b1102bd4790605bb2c65e4cf4e",
+      "dec21_phaseC": "9d94b25f6161df43f7e20e8ec2b6a0a0aec19d3f64161e10b5edb934746f92bd"
+    },
+    "r4_gemini_smoke_preserved": {
+      "path": "ml_research/live_verification/v221_fresh_2026-12-21/final_linux_gemini_smoke_result.json",
+      "sha256": "f70315e3e25b407356c547a3e1812f7706f03c91490af47312c4c16b4f54d0b0",
+      "smoke_pass": true,
+      "source": "llm",
+      "grounding_passed": true,
+      "numerical_invariance_ok": true,
+      "latency_ms": 1210.6
+    }
+  },
+  "verification_results": {
+    "linux_hardened_docker_r2": {
+      "image": "egx_agent_verify:r2 (sha256:5a6879bd8bb29ec4abb6c4ab406b2b77d691d7e78e2f52b93fd95fc0c9a24935)",
+      "python": "3.10.22",
+      "passed": 154,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "warning_detail": "Benign fastapi/telemetry/_api.py:10 opentelemetry._logs DeprecationWarning",
+      "elapsed_sec": 184.54,
+      "exit_code": 0,
+      "log_path": "ml_research/live_verification/v221_fresh_2026-12-21/r51_linux_pytest_output.txt",
+      "log_sha256": "5f36914f61634e4861df7ab60d919b0ba525a27b1b61c1f73ee331d99b19fe73"
+    },
+    "windows_venv_ml_research": {
+      "python": "3.10.11",
+      "passed": 154,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "warning_detail": "Benign fastapi/telemetry/_api.py:10 opentelemetry._logs DeprecationWarning",
+      "elapsed_sec": 167.34,
+      "exit_code": 0,
+      "log_path": "ml_research/live_verification/v221_fresh_2026-12-21/r51_windows_pytest_output.txt",
+      "log_sha256": "cf8b5589ee66b8fb61300cd7a8ff2b021a252736284ff7439e3e2f31675c346f"
+    },
+    "deterministic_parity": {
+      "path": "ml_research/live_verification/v221_fresh_2026-12-21/r51_deterministic_parity_results.json",
+      "sha256": "01c35950017eb796e47049faf61c93efbf25ebdf40675a693dd0487ff6901cfb",
+      "ok": true,
+      "output_count": 235,
+      "predicted_count": 92,
+      "excluded_count": 143,
+      "production_eligible_count": 0,
+      "direction_counts": {
+        "UP": 13,
+        "DOWN": 79
+      },
+      "calibration_passes_predicted": {
+        "1": 92
+      },
+      "calibration_passes_excluded": {
+        "0": 143
+      },
+      "max_abs_diff": 0.0,
+      "exact_categorical_match": true,
+      "non_finite_count": 0
+    },
+    "secret_audit": {
+      "files_scanned": 279,
+      "tracked_count": 247,
+      "prospective_new_count": 32,
+      "env_gemini_key_loaded_in_memory": true,
+      "hits": 0
+    }
+  },
+  "updated_publication_allowlist": {
+    "modified_tracked_files_count": 14,
+    "modified_tracked_files": [
+      ".gitignore",
+      "INDEPENDENT_RISK_AGENT_INTEGRATION_CONTRACT.md",
+      "QUICKSTART.md",
+      "README.md",
+      "TROUBLESHOOTING.md",
+      "pytest.ini",
+      "technical_agent_v2/adapters/live_client_v2.py",
+      "technical_agent_v2/tests/test_technical_agent_v2_e2e.py",
+      "technical_agent_v2/tools/inference_v2.py",
+      "technical_agent_v21/tests/test_v21_risk_and_integration.py",
+      "technical_agent_v22/schemas.py",
+      "technical_agent_v22/tests/test_v22_remediation.py",
+      "technical_agent_v221/tests/test_v221_grounding_remediation.py",
+      "technical_agent_v221/tests/test_v221_native_gemini_transport.py"
+    ],
+    "new_files_count": 33,
+    "new_files": [
+      "tests/fixture_paths.py",
+      "tests/revision_integrity.py",
+      "tests/test_catboost_lazy_import_remediation.py",
+      "tests/test_r2_revision_aware_integrity.py",
+      "tests/test_r2_fixture_portability.py",
+      "tests/test_r3_metadata_and_contract.py",
+      "ml_research/live_verification/manifests/post_catboost_lazy_import_manifest.json",
+      "ml_research/live_verification/manifests/authorized_revision_ledger.json",
+      "ml_research/live_verification/manifests/authorized_revision_ledger_secondary.json",
+      "ml_research/live_verification/manifests/final_accepted_revision_manifest.json",
+      "ml_research/live_verification/manifests/R5.1_Revision_Manifest.json",
+      "ml_research/live_verification/agent_linux_verify/.dockerignore",
+      "ml_research/live_verification/agent_linux_verify/Dockerfile.agent-verify",
+      "ml_research/live_verification/agent_linux_verify/Dockerfile.agent-verify.r2",
+      "ml_research/live_verification/agent_linux_verify/docker-compose.agent-verify.yml",
+      "ml_research/live_verification/agent_linux_verify/docker-compose.agent-verify.r2.yml",
+      "ml_research/live_verification/agent_linux_verify/docker-compose.agent-gemini-smoke.yml",
+      "ml_research/live_verification/agent_linux_verify/requirements.agent-verify.lock.txt",
+      "ml_research/live_verification/agent_linux_verify/requirements.agent-verify.r2.lock.txt",
+      "ml_research/live_verification/agent_linux_verify/verify_linux_env.py",
+      "ml_research/live_verification/agent_linux_verify/verify_linux_env_r2.py",
+      "ml_research/live_verification/agent_linux_verify/README.md",
+      "ml_research/live_verification/v221_fresh_2026-12-21/R2_Integrity_And_Portability_Remediation_Report.md",
+      "ml_research/live_verification/v221_fresh_2026-12-21/R3_Metadata_And_Output_Contract_Remediation_Report.md",
+      "ml_research/live_verification/v221_fresh_2026-12-21/R4_Final_Regression_And_Development_Acceptance_Report.md",
+      "ml_research/live_verification/v221_fresh_2026-12-21/Final_Technical_Agent_Consolidated_Closure_Report.md",
+      "ml_research/live_verification/v221_fresh_2026-12-21/Final_Consolidated_Model_Comparison.md",
+      "ml_research/live_verification/v221_fresh_2026-12-21/Final_Regression_Results.json",
+      "ml_research/live_verification/v221_fresh_2026-12-21/final_deterministic_parity_results.json",
+      "ml_research/live_verification/v221_fresh_2026-12-21/final_linux_gemini_smoke_result.json",
+      "ml_research/live_verification/v221_fresh_2026-12-21/Clean_Clone_Reproducibility_And_Data_Governance.md",
+      "ml_research/live_verification/v221_fresh_2026-12-21/r51_deterministic_parity_results.json",
+      "ml_research/live_verification/v221_fresh_2026-12-21/R5.1_Pre_Publication_Blocker_Remediation_Report.md"
+    ],
+    "excluded_items": [
+      ".env",
+      "Historical Data collector/.env",
+      "*.sqlite3 (including egx.sqlite3, data/egx.sqlite3, ml_research/live_verification/fixtures/egx_remediation_verify.sqlite3)",
+      "ml_research/live_verification/backups/",
+      "ml_research/live_verification/snapshots/",
+      "ml_research/live_verification/v221_fresh_2026-12-21/snapshots/",
+      "ml_research/live_verification/v221_fresh_2026-12-21/r51_linux_pytest_output.txt",
+      "ml_research/live_verification/v221_fresh_2026-12-21/r51_windows_pytest_output.txt (contains local venv path)",
+      "ml_research/live_verification/v221_fresh_2026-12-21/R5_Pre_Publication_Audit_Report.md (contains local file link)",
+      "final_*_pytest_output.txt",
+      ".venv/, ml_research/venv_ml_research/, __pycache__/, .pytest_cache/",
+      "technical_agent_pack/, final_technical_agent_v221_package/, ml_research/experiments/, ml_research/v1_optimization/experiments/, ml_research/v1_optimization/artifacts/"
+    ],
+    "carry_forward_restricted_tracked_data": "csv_output/*.csv (100 files attributed to Investing.com; already tracked in commit 2f4ead7838937b6e48c194859fbf1ea9f3d2e7a2; redistribution remains BLOCKED_PENDING_PROVIDER_PERMISSION — pending user decision B4)"
+  },
+  "rollback_instructions": "To roll back R5.1 edits, restore any modified file from ml_research/live_verification/backups/r51_pre_remediation_20261221/ (verified against original_sha256_pre_r51). Original R4 final_accepted_revision_manifest.json and all historical manifests remain byte-for-byte intact."
+}

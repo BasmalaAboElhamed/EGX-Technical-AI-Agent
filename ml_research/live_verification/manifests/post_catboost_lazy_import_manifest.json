@@ -1,0 +1,34 @@
+{
+  "manifest_type": "post_catboost_lazy_import_remediation",
+  "created_at_utc": "2026-12-21T11:47:02.142078+00:00",
+  "base_git_commit": "2f4ead7838937b6e48c194859fbf1ea9f3d2e7a2",
+  "authorized_production_file": "technical_agent_v2/tools/inference_v2.py",
+  "git_diff_name_only": [
+    "technical_agent_v2/tools/inference_v2.py"
+  ],
+  "original_sha256": "ba300c202cc1cbcbef44f02ff9ca7b47034708b7b4b3b1bb1ea4818b44b66229",
+  "original_size_bytes": 6854,
+  "patched_sha256": "923b57c53a4203929bbf17363ad63140f2df0f99ea83eae9c841bffc7714b4fe",
+  "patched_size_bytes": 7351,
+  "backup_path": "ml_research\\live_verification\\backups\\inference_v2_pre_lazy_catboost_20261221\\inference_v2.py",
+  "backup_sha256_verified": "ba300c202cc1cbcbef44f02ff9ca7b47034708b7b4b3b1bb1ea4818b44b66229",
+  "in_approved_361_manifest": true,
+  "approved_361_matching_post_patch": 360,
+  "approved_361_total": 361,
+  "in_v22_12_manifest": false,
+  "in_v221_rev3_9_manifest": false,
+  "model_config": {
+    "selected_winner": "E1b_optuna_t3_equal",
+    "active_serving_members": [
+      "lightgbm",
+      "lightgbm_t3"
+    ],
+    "member_weights": {
+      "lightgbm": 0.5,
+      "lightgbm_t3": 0.5
+    },
+    "catboost_required_for_serving": false,
+    "catboost_artifact_preserved": true
+  },
+  "diff": "diff --git a/technical_agent_v2/tools/inference_v2.py b/technical_agent_v2/tools/inference_v2.py\nindex ac5a1bd..961f1dd 100644\n--- a/technical_agent_v2/tools/inference_v2.py\n+++ b/technical_agent_v2/tools/inference_v2.py\n@@ -12,7 +12,6 @@ import joblib\n import lightgbm as lgb\n import numpy as np\n import xgboost as xgb\n-from catboost import CatBoostClassifier\n \n DEFAULT_MODEL_DIR = Path(__file__).resolve().parent.parent / \"models\" / \"v2_0\"\n \n@@ -48,8 +47,16 @@ class V2ModelBundle:\n         self.lgb_t3_booster = lgb.Booster(model_file=str(t3_path)) if t3_path.exists() else None\n         self.xgb_model = xgb.XGBClassifier()\n         self.xgb_model.load_model(str(self.model_dir / \"xgboost_v2.json\"))\n-        self.cat_model = CatBoostClassifier()\n-        self.cat_model.load_model(str(self.model_dir / \"catboost_v2.cbm\"))\n+        self.cat_model = None\n+        if \"catboost\" in self.active_members:\n+            try:\n+                from catboost import CatBoostClassifier\n+            except Exception as exc:\n+                raise RuntimeError(\n+                    \"CatBoost is required by active_serving_members but could not be imported.\"\n+                ) from exc\n+            self.cat_model = CatBoostClassifier()\n+            self.cat_model.load_model(str(self.model_dir / \"catboost_v2.cbm\"))\n         self.logreg_model = joblib.load(self.model_dir / \"logreg_v2.joblib\")\n         self.scaler = joblib.load(self.model_dir / \"scaler_v2.joblib\")\n \n@@ -98,6 +105,10 @@ class V2ModelBundle:\n             preds.append(self.xgb_model.predict_proba(X)[:, 1])\n             weights.append(self.member_weights.get(\"xgboost\", 0.0))\n         if \"catboost\" in self.active_members:\n+            if self.cat_model is None:\n+                raise RuntimeError(\n+                    \"CatBoost model is required by active_serving_members but not loaded.\"\n+                )\n             preds.append(self.cat_model.predict_proba(X)[:, 1])\n             weights.append(self.member_weights.get(\"catboost\", 0.0))\n         if \"logreg\" in self.active_members:\n"
+}

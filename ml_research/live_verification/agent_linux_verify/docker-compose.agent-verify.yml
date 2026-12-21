@@ -1,0 +1,33 @@
+# Completely standalone offline Compose configuration for R1-B Linux verification.
+# Does NOT share project, container, network, volume, or ports with production
+# Live Data API (`egx_live_api`) or `egx_verify`.
+name: egx_agent_linux_verify
+
+services:
+  agent-verify:
+    image: egx_agent_verify:r1b
+    pull_policy: never
+    container_name: egx_agent_linux_verify
+    restart: "no"
+    network_mode: "none"
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 1500m
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+      - NUMEXPR_NUM_THREADS=1
+      - PYTHONPATH=/workspace
+    volumes:
+      - type: bind
+        source: ../../..
+        target: /workspace
+        read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    command: ["python", "/opt/verify/verify_linux_env.py"]

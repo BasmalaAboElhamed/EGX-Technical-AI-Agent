@@ -34,9 +34,9 @@ sys.path.insert(0, str(ROOT_DIR))
 from technical_agent_v2.agent import TechnicalAgentV2  # noqa: E402
 from technical_agent_v2.adapters.unified_loader import load_csv_history_context, load_sqlite_universe_snapshot  # noqa: E402
 
-VERIFY_SQLITE = Path(
-    r"C:\Users\bisoi\.gemini\antigravity\brain\c5eb4524-f3ec-4fd8-9a76-6dbe6b594f5e\scratch\egx_remediation_verify.sqlite3"
-)
+from tests.fixture_paths import get_verify_sqlite_path  # noqa: E402
+
+VERIFY_SQLITE = get_verify_sqlite_path()
 
 
 @pytest.fixture(scope="module")

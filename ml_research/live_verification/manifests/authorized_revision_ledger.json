@@ -1,0 +1,40 @@
+{
+  "ledger_version": "1.0",
+  "historical_manifest_path": "ml_research/v1_optimization/manifests/approved_current_state_manifest.json",
+  "historical_manifest_sha256": "13ac7bf4829a94abc9430bd9a0604156c0d65e2288c18b05cacc883ee4e3d65e",
+  "note": "Non-circular explicit revision ledger. Original historical manifest is preserved byte-for-byte. Every entry requires exact original_sha256, verified backup SHA-256, and exact revised_sha256.",
+  "authorized_revisions": [
+    {
+      "path": "technical_agent_v2/tools/inference_v2.py",
+      "revision_id": "catboost-lazy-import-20261221",
+      "authorization_ref": "User authorization: Minimal CatBoost Lazy-Import Remediation (2026-12-21)",
+      "original_sha256": "ba300c202cc1cbcbef44f02ff9ca7b47034708b7b4b3b1bb1ea4818b44b66229",
+      "revised_sha256": "923b57c53a4203929bbf17363ad63140f2df0f99ea83eae9c841bffc7714b4fe",
+      "backup_path": "ml_research/live_verification/backups/inference_v2_pre_lazy_catboost_20261221/inference_v2.py"
+    },
+    {
+      "path": "technical_agent_v2/tests/test_technical_agent_v2_e2e.py",
+      "revision_id": "r2-test-portability-20261221",
+      "authorization_ref": "Stage R2.2 cross-platform test portability authorization (2026-12-21)",
+      "original_sha256": "ff9be8b549de4da162103cf9b956c332a3d9a39ec70e3c5ecc80e86f4a030c94",
+      "revised_sha256": "79d2d4db3c58a0016f2c45c7e0ef528ea6a462a3212766e1c8920bbdb9676984",
+      "backup_path": "ml_research/live_verification/backups/r2_r4_pre_remediation_20261221/technical_agent_v2/tests/test_technical_agent_v2_e2e.py"
+    },
+    {
+      "path": "technical_agent_v21/tests/test_v21_risk_and_integration.py",
+      "revision_id": "r2-test-portability-20261221",
+      "authorization_ref": "Stage R2.2 cross-platform test portability authorization (2026-12-21)",
+      "original_sha256": "a8467b02c290893d281892c3aac0348c6c5c5cfdb3d143d717ea3b598c161db1",
+      "revised_sha256": "8db8f1da1f855e01927253b9264b20b1719257c0089c5bb2a73953b5ace672a5",
+      "backup_path": "ml_research/live_verification/backups/r2_r4_pre_remediation_20261221/technical_agent_v21/tests/test_v21_risk_and_integration.py"
+    },
+    {
+      "path": "technical_agent_v2/adapters/live_client_v2.py",
+      "revision_id": "r3-raw-source-provenance-20261221",
+      "authorization_ref": "Stage R3.2 preserve raw_number_of_trades and raw_source_timestamp through live API adapter (2026-12-21)",
+      "original_sha256": "6952b2f5a7e08047ef10461171497bcf94123815e8cd8628fc88c2266f2155a1",
+      "revised_sha256": "ac111e2e516389feff8b04d25055a7362978db0e86a8a85a9a2289c4595a108d",
+      "backup_path": "ml_research/live_verification/backups/r2_r4_pre_remediation_20261221/technical_agent_v2/adapters/live_client_v2.py"
+    }
+  ]
+}

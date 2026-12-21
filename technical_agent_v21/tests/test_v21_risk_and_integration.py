@@ -42,9 +42,9 @@ from technical_agent_v21.tools.risk_v21 import (  # noqa: E402
     risk_category_v20_legacy,
 )
 
-VERIFY_SQLITE = Path(
-    r"C:\Users\bisoi\.gemini\antigravity\brain\c5eb4524-f3ec-4fd8-9a76-6dbe6b594f5e\scratch\egx_remediation_verify.sqlite3"
-)
+from tests.fixture_paths import get_verify_sqlite_path  # noqa: E402
+
+VERIFY_SQLITE = get_verify_sqlite_path()
 
 
 def _clean_feat(**overrides: Any) -> dict[str, Any]:

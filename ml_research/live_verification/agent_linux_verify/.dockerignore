@@ -1,0 +1,10 @@
+# Explicit minimal build context allowlist.
+# Exclude everything (including .env, secrets, DBs, CSVs, models, .git, venvs, reports)
+# except the exact three files copied by Dockerfile.agent-verify.
+*
+!Dockerfile.agent-verify
+!Dockerfile.agent-verify.r2
+!requirements.agent-verify.lock.txt
+!requirements.agent-verify.r2.lock.txt
+!verify_linux_env.py
+!verify_linux_env_r2.py

@@ -1,0 +1,68 @@
+{
+  "revision_id": "v2.2.1-rev4_r2_r4_remediated",
+  "generated_at_utc": "2026-12-21T18:28:00+00:00",
+  "note": "Linux and Windows results are reported strictly SEPARATELY and are NEVER merged.",
+  "linux_egx_agent_verify_r2": {
+    "environment": "Docker egx_agent_verify:r2 (Python 3.10.22, network_mode=none, uid=10001, GEMINI_API_KEY absent)",
+    "agent_and_remediation_suites": {
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0,
+      "warnings": 1,
+      "warning_detail": "Upstream OpenTelemetry DeprecationWarning (opentelemetry._logs -> opentelemetry.logs) from fastapi/telemetry/_api.py:10",
+      "elapsed_sec": 161.57,
+      "output_file": "ml_research/live_verification/v221_fresh_2026-12-21/final_linux_pytest_output.txt",
+      "by_file": {
+        "technical_agent_v2/tests/test_technical_agent_v2_e2e.py": 6,
+        "technical_agent_v2/tests/test_v2_comprehensive_controls.py": 25,
+        "technical_agent_v21/tests/test_v21_risk_and_integration.py": 40,
+        "technical_agent_v22/tests/test_v22_remediation.py": 31,
+        "technical_agent_v221/tests/test_v221_grounding_remediation.py": 8,
+        "technical_agent_v221/tests/test_v221_native_gemini_transport.py": 6,
+        "tests/test_catboost_lazy_import_remediation.py": 8,
+        "tests/test_portable_v221_offline_smoke.py": 2,
+        "tests/test_r2_fixture_portability.py": 2,
+        "tests/test_r2_revision_aware_integrity.py": 11,
+        "tests/test_r3_metadata_and_contract.py": 2
+      },
+      "integrity_scope_note": "Under EGX_MINIMAL_CONTAINER_MOUNTS=1, test_real_workspace_passes_revision_aware_integrity and test_31_frozen_manifest_intact strictly verify every mounted protected file while skipping files intentionally excluded for security (.env, prod DBs, unrelated dirs). Full 361/361 verification ran on Windows host."
+    },
+    "live_data_api_offline_subset": {
+      "files": ["tests/test_api.py", "tests/test_bars.py"],
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "elapsed_sec": 2.01,
+      "output_file": "ml_research/live_verification/v221_fresh_2026-12-21/final_linux_liveapi_pytest_output.txt"
+    }
+  },
+  "windows_host_venv_ml_research": {
+    "environment": "Windows 11 Python 3.10.11 (ml_research/venv_ml_research, Smart App Control VerifiedAndReputablePolicyState=1)",
+    "agent_and_remediation_suites": {
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0,
+      "warnings": 1,
+      "elapsed_sec": 405.39,
+      "output_file": "ml_research/live_verification/v221_fresh_2026-12-21/final_windows_pytest_output.txt",
+      "host_policy_caution": "All 141 tests including Gemini SDK imports passed in this run; however, Windows 11 Smart App Control (VerifiedAndReputablePolicyState=1) previously blocked unsigned cryptography.hazmat.bindings._rust on 2026-12-21, so bare-metal Windows Gemini remains non-guaranteed and egx_agent_verify:r2 is the reproducible environment."
+    }
+  },
+  "embedded_fixtures_and_scenarios": {
+    "structured_grounding_fixtures": {
+      "original_11": 11,
+      "expanded_adversarial_and_positive_48": 48,
+      "holdout_16": 16,
+      "total": 75,
+      "status": "PASS (executed inside test_v221_grounding_remediation.py)"
+    },
+    "native_gemini_transport_scenarios": {
+      "total_scenarios_covered": 24,
+      "test_functions": 6,
+      "status": "PASS (executed inside test_v221_native_gemini_transport.py)"
+    }
+  }
+}

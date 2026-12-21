@@ -23,7 +23,7 @@ from technical_agent_v22.provenance import classify_finality_provenance, classif
 from technical_agent_v22.schemas import FinalityProvenanceMetadataV22, PriceProvenanceMetadataV22, TechnicalAgentV22Output
 from technical_agent_v22.tools.risk_v22 import compute_technical_risk_v22
 
-ROOT = Path(r"c:\Users\bisoi\Downloads\egx_live_api (4)\egx_live_api")
+ROOT = Path(__file__).resolve().parents[2]
 SNAP_DIR = ROOT / "ml_research" / "live_verification" / "snapshots"
 
 
@@ -279,12 +279,27 @@ def test_30_per_symbol_failure_isolation():
 
 
 def test_31_frozen_manifest_intact():
-    m = json.loads((ROOT / "ml_research/v1_optimization/manifests/approved_current_state_manifest.json").read_text(encoding="utf-8"))
-    for _, items in m["files"].items():
-        for it in items:
-            fp = ROOT / it["path"]
-            assert fp.exists()
-            assert hashlib.sha256(fp.read_bytes()).hexdigest().lower() == it["sha256"].lower()
+    import os
+    from tests.revision_integrity import (
+        get_hardened_container_unmounted_allowlist,
+        verify_revision_aware_integrity,
+    )
+
+    hist_p = ROOT / "ml_research" / "v1_optimization" / "manifests" / "approved_current_state_manifest.json"
+    ledger_p = ROOT / "ml_research" / "live_verification" / "manifests" / "authorized_revision_ledger.json"
+    allow_unmounted = (
+        get_hardened_container_unmounted_allowlist(hist_p)
+        if os.environ.get("EGX_MINIMAL_CONTAINER_MOUNTS") == "1"
+        else None
+    )
+    res = verify_revision_aware_integrity(
+        ROOT,
+        hist_p,
+        ledger_p,
+        allowed_unmounted_paths=allow_unmounted,
+    )
+    assert res["ok"] is True
+    assert res["total_historical_entries"] == 361
 
 
 def test_32_enrich_bar_no_mutation_and_no_network():

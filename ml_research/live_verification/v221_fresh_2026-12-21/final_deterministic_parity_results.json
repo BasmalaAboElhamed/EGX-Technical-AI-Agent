@@ -1,0 +1,141 @@
+﻿{
+  "ok": true,
+  "errors": [],
+  "environment": {
+    "python_version": "3.10.22 (main, Oct  6 2026, 02:05:33) [GCC 14.2.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "libgomp1_version": "14.2.0-19",
+    "uid": 10001,
+    "gemini_api_key_set": false,
+    "pip_check_rc": 0,
+    "pip_check_stdout": "No broken requirements found.",
+    "installed_count": 76
+  },
+  "isolation": {
+    "dotenv_mounted": false,
+    "root_prod_db_mounted": false,
+    "data_dir_mounted": false,
+    "git_dir_mounted": false,
+    "win_venv_mounted": false
+  },
+  "native_imports": {
+    "cryptography": {
+      "ok": true,
+      "version": "51.0.1",
+      "elapsed_ms": 0.6
+    },
+    "cryptography.hazmat.bindings._rust": {
+      "ok": true,
+      "version": null,
+      "elapsed_ms": 5.9
+    },
+    "google.genai": {
+      "ok": true,
+      "version": "1.75.0",
+      "elapsed_ms": 945.0
+    },
+    "google.auth": {
+      "ok": true,
+      "version": "2.63.7",
+      "elapsed_ms": 0.0
+    },
+    "pydantic": {
+      "ok": true,
+      "version": "2.14.4",
+      "elapsed_ms": 0.0
+    },
+    "pydantic_core": {
+      "ok": true,
+      "version": "2.50.5",
+      "elapsed_ms": 0.0
+    },
+    "lightgbm": {
+      "ok": true,
+      "version": "4.7.0",
+      "elapsed_ms": 1072.7
+    },
+    "xgboost": {
+      "ok": true,
+      "version": "3.2.0",
+      "elapsed_ms": 21.0
+    },
+    "sklearn": {
+      "ok": true,
+      "version": "1.7.2",
+      "elapsed_ms": 0.0
+    },
+    "langgraph": {
+      "ok": true,
+      "version": null,
+      "elapsed_ms": 0.2
+    },
+    "fastapi": {
+      "ok": true,
+      "version": "0.162.5",
+      "elapsed_ms": 210.6
+    },
+    "starlette": {
+      "ok": true,
+      "version": "1.7.0",
+      "elapsed_ms": 0.0
+    }
+  },
+  "gemini_schema_ok": true,
+  "model_check": {
+    "active_members": [
+      "lightgbm",
+      "lightgbm_t3"
+    ],
+    "member_weights": {
+      "lightgbm": 0.5,
+      "lightgbm_t3": 0.5
+    },
+    "n_features": 71,
+    "cat_model_is_none": true,
+    "bundle_load_sec": 0.187
+  },
+  "replay_summary": {
+    "snapshot_file": "phaseC_post_close_2026-12-21_151825.json",
+    "snapshot_sha_verified": true,
+    "cold_load_sec": 0.287,
+    "replay_elapsed_sec": 5.613,
+    "output_count": 235,
+    "missing_symbols": [],
+    "extra_symbols": [],
+    "predicted_count": 92,
+    "excluded_count": 143,
+    "production_eligible_count": 0,
+    "direction_counts": {
+      "UP": 13,
+      "DOWN": 79
+    },
+    "status_counts": {
+      "EXCLUDED_INSUFFICIENT_HISTORY": 115,
+      "EXCLUDED_DATA_ERROR": 8,
+      "EXCLUDED_RIGHTS_OR_NON_EQUITY": 5,
+      "EXCLUDED_UNKNOWN_SYMBOL": 6,
+      "EXCLUDED_SUSPECT_STALE_CLOSE": 8,
+      "EXCLUDED_STALE": 1,
+      "PREDICTED": 92
+    },
+    "calibration_passes_dist_predicted": {
+      "1": 92
+    },
+    "calibration_passes_dist_excluded": {
+      "0": 143
+    },
+    "authorized_r3_calibration_deltas": 143
+  },
+  "parity": {
+    "exact_categorical_match": true,
+    "categorical_mismatch_count": 0,
+    "provenance_mismatch_count": 0,
+    "feed_completeness_mismatch_count": 0,
+    "indicator_key_mismatch_count": 0,
+    "risk_key_mismatch_count": 0,
+    "explanation_mismatch_count": 0,
+    "non_finite_count": 0,
+    "max_abs_diff": 0.0,
+    "nonzero_fields": {}
+  }
+}

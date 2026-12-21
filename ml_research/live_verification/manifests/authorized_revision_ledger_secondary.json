@@ -1,0 +1,52 @@
+{
+  "ledger_version": "1.0",
+  "note": "Non-circular explicit revision ledger for secondary implementation manifests (V2.2 and V2.2.1 Rev3). Original manifests are preserved byte-for-byte. Every entry requires exact original_sha256, verified backup SHA-256, and exact revised_sha256.",
+  "manifests": [
+    {
+      "manifest_path": "ml_research/live_verification/manifests/v22_implementation_manifest.json",
+      "manifest_key": "v22_files",
+      "manifest_sha256": "6a76457d5acd2b975caa96e9f5a755564885370eb499fa581f6345ea48d2fff2",
+      "authorized_revisions": [
+        {
+          "path": "technical_agent_v22/tests/test_v22_remediation.py",
+          "revision_id": "r2-test-portability-and-integrity-20261221",
+          "authorization_ref": "Stage R2.1/R2.2 revision-aware integrity & cross-platform portability authorization (2026-12-21)",
+          "original_sha256": "109ad4468db08307e4529589d2ddbffa2261cfb0757f48f2f0c37c7ac733c7ea",
+          "revised_sha256": "780c300e0629d7ec9331231df3611905bd8243fdb1f2eef8728ee6a4e7a1c9d2",
+          "backup_path": "ml_research/live_verification/backups/r2_r4_pre_remediation_20261221/technical_agent_v22/tests/test_v22_remediation.py"
+        },
+        {
+          "path": "technical_agent_v22/schemas.py",
+          "revision_id": "r3-calibration-execution-semantics-20261221",
+          "authorization_ref": "Stage R3.4 actual Platt calibration execution count (1 predicted / 0 excluded) (2026-12-21)",
+          "original_sha256": "8a201fe9c6388c5edcfa8522267be8c3f011de4731b0a8502a68e853d51edf12",
+          "revised_sha256": "f1e8e57d9c95a6a4bd78d0e84148d8db21ad9baf2c6f4ed61a9678aaa3be4a6e",
+          "backup_path": "ml_research/live_verification/backups/r2_r4_pre_remediation_20261221/technical_agent_v22/schemas.py"
+        }
+      ]
+    },
+    {
+      "manifest_path": "ml_research/live_verification/manifests/v221_rev3_implementation_manifest.json",
+      "manifest_key": "v221_files",
+      "manifest_sha256": "6d79e722e93e6b48851e080e56d5dcf95d6ce24af2f8beef09effe4a4440ccce",
+      "authorized_revisions": [
+        {
+          "path": "technical_agent_v221/tests/test_v221_grounding_remediation.py",
+          "revision_id": "r2-test-portability-20261221",
+          "authorization_ref": "Stage R2.2 cross-platform test portability authorization (2026-12-21)",
+          "original_sha256": "29f72c158a1c159385f8805c7a812dcacb132bd8e1272383b94e7659e81002f1",
+          "revised_sha256": "c50f5e3def55752f329a53cbe2b43b15ce4394d1a41ab980d0a8e3fcd6c8b034",
+          "backup_path": "ml_research/live_verification/backups/r2_r4_pre_remediation_20261221/technical_agent_v221/tests/test_v221_grounding_remediation.py"
+        },
+        {
+          "path": "technical_agent_v221/tests/test_v221_native_gemini_transport.py",
+          "revision_id": "r2-test-portability-20261221",
+          "authorization_ref": "Stage R2.2 cross-platform test portability authorization (2026-12-21)",
+          "original_sha256": "81e97921d246f678d9ec7346b5e8a979c48e355ea38fff7babcbe24c0c747ce5",
+          "revised_sha256": "de4f16d08b846245838fa061d8c59d5c36a79f971faa98454a65bb8e288c34ff",
+          "backup_path": "ml_research/live_verification/backups/r2_r4_pre_remediation_20261221/technical_agent_v221/tests/test_v221_native_gemini_transport.py"
+        }
+      ]
+    }
+  ]
+}

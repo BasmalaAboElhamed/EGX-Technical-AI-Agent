@@ -1,0 +1,41 @@
+# Stage R2 hardened offline Compose configuration (`egx_agent_verify:r2`).
+# Uses EXPLICIT read-only mounts instead of mounting the entire workspace:
+# excludes .env, egx.sqlite3, data/, .git/, venvs, and unrelated files.
+name: egx_agent_linux_verify_r2
+
+services:
+  agent-verify:
+    image: egx_agent_verify:r2
+    pull_policy: never
+    container_name: egx_agent_linux_verify_r2
+    restart: "no"
+    network_mode: "none"
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 1500m
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+      - NUMEXPR_NUM_THREADS=1
+      - PYTHONPATH=/workspace
+      - EGX_MINIMAL_CONTAINER_MOUNTS=1
+    volumes:
+      - { type: bind, source: ../../../technical_agent_v2, target: /workspace/technical_agent_v2, read_only: true }
+      - { type: bind, source: ../../../technical_agent_v21, target: /workspace/technical_agent_v21, read_only: true }
+      - { type: bind, source: ../../../technical_agent_v22, target: /workspace/technical_agent_v22, read_only: true }
+      - { type: bind, source: ../../../technical_agent_v221, target: /workspace/technical_agent_v221, read_only: true }
+      - { type: bind, source: ../../../app, target: /workspace/app, read_only: true }
+      - { type: bind, source: ../../../ml_research/src, target: /workspace/ml_research/src, read_only: true }
+      - { type: bind, source: ../../../ml_research/live_verification, target: /workspace/ml_research/live_verification, read_only: true }
+      - { type: bind, source: ../../../ml_research/v1_optimization/manifests, target: /workspace/ml_research/v1_optimization/manifests, read_only: true }
+      - { type: bind, source: ../../../csv_output, target: /workspace/csv_output, read_only: true }
+      - { type: bind, source: ../../../tests, target: /workspace/tests, read_only: true }
+      - { type: bind, source: ../../../pytest.ini, target: /workspace/pytest.ini, read_only: true }
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    command: ["python", "/opt/verify/verify_linux_env_r2.py"]

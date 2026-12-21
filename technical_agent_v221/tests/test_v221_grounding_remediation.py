@@ -43,7 +43,7 @@ from technical_agent_v221.llm.structured_grounding_v221 import (
 )
 from technical_agent_v221.schemas import StructuredExplanationPlanV221, TechnicalAgentV221Output
 
-ROOT = Path(r"c:\Users\bisoi\Downloads\egx_live_api (4)\egx_live_api")
+ROOT = Path(__file__).resolve().parents[2]
 MAN_DIR = ROOT / "ml_research" / "live_verification" / "manifests"
 
 

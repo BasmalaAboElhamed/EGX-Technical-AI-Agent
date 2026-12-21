@@ -1,10 +1,10 @@
 # EGX Technical AI Agent (`EGX-Technical-AI-Agent`)
 
-**Accepted Development Implementation:** `technical_agent_v221/` (`v2.2.1-rev3_gemini_schema_compatibility`)  
+**Accepted Development Implementation:** `technical_agent_v221/` (`v2.2.1-rev4_r2_r4_remediated`)
 **Frozen Selected Model:** `E1b_optuna_t3_equal` (`model_version="v2.0"`)  
 **Risk Policy (Internal 6-Dim Technical Risk):** `v2.2_conservative_temporal_dq10`  
 **Explanation Policy:** `v2.2.1_constrained_structured_grounding`  
-**Verdicts:** `TECHNICAL_AGENT_V221_DEVELOPMENT_ACCEPTED` | `FINAL_LOCAL_PACKAGE_VERIFIED` | `READY_FOR_INDEPENDENT_RISK_AGENT_DEVELOPMENT` | **`FULL_PRODUCTION_PROMOTION_NOT_COMPLETE`**
+**Verdicts:** `TECHNICAL_AGENT_FINAL_DEVELOPMENT_ACCEPTED` | `READY_FOR_INDEPENDENT_RISK_AGENT_DEVELOPMENT` | **`FULL_PRODUCTION_READINESS_NOT_DEMONSTRATED`**
 
 > **Scope Notice:** This repository contains the EGX **Live Data API**, **Collectors**, **Docker infrastructure**, and **Technical Agent V2.2.1 Rev3**. It does **not** implement the future **Independent Risk Agent** or **Decision Agent**, and does **not** yet expose a dedicated HTTP/REST Technical Agent inference endpoint (inference is currently Python-native).
 
@@ -65,11 +65,12 @@ Heuristic composite (`0–100`, Decimal `ROUND_HALF_EVEN`, **`is_probability_of_
 ---
 
 ## 4. Verification Summary
-- **Combined Regression Suites:** **`116 passed, 0 failed, 0 skipped`** (`V2.2.1: 14`, `V2.2: 31`, `V2.1: 40`, `V2.0: 31`; 1 benign upstream OpenTelemetry deprecation warning).
-- **Portable Offline Smoke Subset:** `tests/test_portable_v221_offline_smoke.py` (zero hardcoded paths, zero external snapshots/CSVs, zero network).
-- **Adversarial & Positive-Control Grounding Fixtures:** **`75/75 PASS`** (`FA=0, FR=0`).
-- **Real Gemini 2.5 Flash Smoke (`v2.2.1-rev3`):** **`source="llm"`**, **`grounding_passed=True`**, `latency=2542.47 ms`, `attempts=1`, `retries=0`, `numerical_invariance_ok=True` (prior rev2 failed smoke preserved separately).
-- **Exact Numerical Parity & Risk Reconciliation:** `max_abs_diff = 0.0` vs. frozen V2.2 (`Phase A=0`, `Phase B=0`, `Phase C=92`); `552/552` exact Decimal weight/contribution/total matches (`0` mismatches).
+- **Linux Isolated Container (`egx_agent_verify:r2`, `network_mode: none`):** **`141 passed, 0 failed, 0 skipped`** (`technical_agent_v2/v21/v22/v221` + CatBoost lazy-import + portable smoke + R2 integrity/portability + R3 metadata/contract; `1` benign upstream OpenTelemetry deprecation warning) + **`27 passed, 0 failed`** Live Data API offline tests (`tests/test_api.py`, `tests/test_bars.py`).
+- **Windows Host Environment (`ml_research/venv_ml_research`, separate status):** Bare-metal Windows Smart App Control (`VerifiedAndReputablePolicyState = 1`) blocks unsigned `cryptography.hazmat.bindings._rust` inside `google.genai`, affecting 6 Gemini tests on Windows. Full `361/361` revision-aware integrity verification passes on the Windows host.
+- **Adversarial & Positive-Control Grounding Fixtures:** **`75/75 PASS`** (`11 + 48 + 16`, `FA=0, FR=0`).
+- **Real Gemini 2.5 Flash Smoke in Linux (`v2.2.1-rev4_r2_r4_remediated`, Dec 21 Phase C `COMI`):** **`source="llm"`**, **`grounding_passed=True`**, `latency=1210.6 ms`, `attempts=1`, `retries=0`, `numerical_invariance_ok=True`, `buy_sell_hits_en=[]`.
+- **Exact Numerical Parity & Risk Reconciliation:** `max_abs_diff = 0.0` across Windows/Linux and live-adapter/snapshot paths (`Dec 20 Phase C=92`, `Dec 21 Phase C=92`); `552/552` exact Decimal risk checks (`0` mismatches); `calibration_passes=1` on `92` `PREDICTED` and `0` on `143` excluded outputs.
+- **R3 Metadata & Provenance:** `live_client_v2.py` preserves `number_of_trades` and `source_timestamp` verbatim (`0` diffs vs snapshot path). `feed_completeness.pagination_complete` is legitimately path-specific (`True` live HTTP vs `None` snapshot); `feed_complete` stays `None` on **both** paths.
 
 ---
 
@@ -93,13 +94,14 @@ Heuristic composite (`0–100`, Decimal `ROUND_HALF_EVEN`, **`is_probability_of_
 3. Unverified independent exchange-feed completeness (`feed_complete=None`).
 4. Observed source delay ~15.8–16.3 minutes.
 5. Official EGX holiday calendar verification pending.
-6. Fresh actual live API serving-path verification of V2.2.1 deferred to production readiness.
+6. Fresh December 21 Phase A/B/C live verification completed (`PASS` active-session safety, `PARTIAL` closing-buffer wall-clock safety, `PARTIAL` post-close provisional predictive inference — `0` production-eligible).
 7. Prospective validation (`>= 60` sessions) pending (`0` completed).
 8. Modest daily directional predictive edge; historical transaction-cost & fold-reset backtesting limits.
-9. 5 frozen historical test files contain local workspace paths (use `tests/test_portable_v221_offline_smoke.py` for portable verification).
-10. Fresh-machine `pip install` not yet verified independently of existing `venv_ml_research`.
-11. Dedicated Technical Agent REST inference endpoint is **not implemented** (Python-native only).
-12. Archived V1 (`technical_agent_pack/`) is excluded from this repository (`v1_rollback` unsupported from fresh clone).
+9. Bare-metal Windows Gemini SDK imports remain blocked by Windows 11 Smart App Control (`VerifiedAndReputablePolicyState = 1`); use the verified Linux Docker container `egx_agent_verify:r2` for native Gemini execution and full regression verification.
+10. Read-only SQLite fixture (`ml_research/live_verification/fixtures/egx_remediation_verify.sqlite3`) is local-only and excluded from GitHub publication; override via `EGX_VERIFY_SQLITE_PATH`.
+11. Dedicated Technical Agent REST inference endpoint is **not implemented** (Python-native only: `TechnicalAgentV221.analyze_snapshot` / `analyze_live_api`).
+12. Archived V1 (`technical_agent_pack/`) is excluded from published scope (`v1_rollback` unsupported from fresh clone).
+13. Historical Investing.com CSV redistribution permission remains unresolved (`BLOCKED_PENDING_PROVIDER_PERMISSION`).
 
 ---
 

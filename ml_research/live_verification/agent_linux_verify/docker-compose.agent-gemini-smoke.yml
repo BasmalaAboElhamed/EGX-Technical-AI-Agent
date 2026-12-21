@@ -1,0 +1,36 @@
+# Minimal network-enabled Compose configuration ONLY for the single authorized
+# R4.3 real native Gemini smoke test in Linux.
+# NEVER mounts .env, production DBs, .git, venvs, or Docker socket.
+# GEMINI_API_KEY is forwarded strictly at runtime from the host shell environment.
+name: egx_agent_gemini_smoke
+
+services:
+  gemini-smoke:
+    image: egx_agent_verify:r2
+    pull_policy: never
+    container_name: egx_agent_gemini_smoke
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 1500m
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+      - NUMEXPR_NUM_THREADS=1
+      - PYTHONPATH=/workspace
+      - GEMINI_API_KEY
+    volumes:
+      - { type: bind, source: ../../../technical_agent_v2, target: /workspace/technical_agent_v2, read_only: true }
+      - { type: bind, source: ../../../technical_agent_v21, target: /workspace/technical_agent_v21, read_only: true }
+      - { type: bind, source: ../../../technical_agent_v22, target: /workspace/technical_agent_v22, read_only: true }
+      - { type: bind, source: ../../../technical_agent_v221, target: /workspace/technical_agent_v221, read_only: true }
+      - { type: bind, source: ../../../ml_research/src, target: /workspace/ml_research/src, read_only: true }
+      - { type: bind, source: ../../../ml_research/live_verification/v221_fresh_2026-12-21, target: /workspace/ml_research/live_verification/v221_fresh_2026-12-21, read_only: true }
+      - { type: bind, source: ../../../csv_output, target: /workspace/csv_output, read_only: true }
+    tmpfs:
+      - /tmp:size=256m,mode=1777

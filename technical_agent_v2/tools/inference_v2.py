@@ -12,7 +12,6 @@ import joblib
 import lightgbm as lgb
 import numpy as np
 import xgboost as xgb
-from catboost import CatBoostClassifier
 
 DEFAULT_MODEL_DIR = Path(__file__).resolve().parent.parent / "models" / "v2_0"
 
@@ -48,8 +47,16 @@ class V2ModelBundle:
         self.lgb_t3_booster = lgb.Booster(model_file=str(t3_path)) if t3_path.exists() else None
         self.xgb_model = xgb.XGBClassifier()
         self.xgb_model.load_model(str(self.model_dir / "xgboost_v2.json"))
-        self.cat_model = CatBoostClassifier()
-        self.cat_model.load_model(str(self.model_dir / "catboost_v2.cbm"))
+        self.cat_model = None
+        if "catboost" in self.active_members:
+            try:
+                from catboost import CatBoostClassifier
+            except Exception as exc:
+                raise RuntimeError(
+                    "CatBoost is required by active_serving_members but could not be imported."
+                ) from exc
+            self.cat_model = CatBoostClassifier()
+            self.cat_model.load_model(str(self.model_dir / "catboost_v2.cbm"))
         self.logreg_model = joblib.load(self.model_dir / "logreg_v2.joblib")
         self.scaler = joblib.load(self.model_dir / "scaler_v2.joblib")
 
@@ -98,6 +105,10 @@ class V2ModelBundle:
             preds.append(self.xgb_model.predict_proba(X)[:, 1])
             weights.append(self.member_weights.get("xgboost", 0.0))
         if "catboost" in self.active_members:
+            if self.cat_model is None:
+                raise RuntimeError(
+                    "CatBoost model is required by active_serving_members but not loaded."
+                )
             preds.append(self.cat_model.predict_proba(X)[:, 1])
             weights.append(self.member_weights.get("catboost", 0.0))
         if "logreg" in self.active_members:
